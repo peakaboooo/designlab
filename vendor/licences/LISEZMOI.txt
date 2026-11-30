@@ -4,6 +4,7 @@ p5.js 1.11.13 ............ vendor/p5.min.js ............ LGPL 2.1 ... p5.js-LGPL
 Paper.js 0.12.18 ......... vendor/paper-core.min.js .... MIT ........ paper.js-MIT.txt
 d3-delaunay 6.0.4 ........ vendor/d3-delaunay.min.js ... ISC ........ d3-delaunay-ISC.txt
 chroma.js 2.6.0 .......... vendor/chroma.min.js ........ BSD ........ chroma.js-BSD.txt
+GSAP 3.15.1 ............. vendor/gsap/ ................ Standard no-charge (Webflow, non libre) . gsap-standard-license.txt
 Carbon Icons 11.90.0 ..... vendor/icons/ ............... Apache 2.0 . vendor/icons/carbon/LICENSE
 Annotation Mono (var.) ... vendor/fonts/ ............... OFL 1.1 .... polices-annotation-mono-OFL.txt
 Space Grotesk ............ vendor/fonts/ ............... OFL 1.1 .... polices-space-grotesk-OFL.txt

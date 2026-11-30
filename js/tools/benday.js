@@ -51,7 +51,7 @@
     numero: '07',
     nom: 'Benday',
     famille: 'impression',
-    description: 'Champs thermiques en points de trame : sources de chaleur lues par une trame de photogravure.',
+    description: "Des sources de chaleur traduites en points de trame, comme une photo de journal en fausses couleurs.",
     libs: ['p5.js'],
     moteur: 'p5',
     fondTransparent: true,

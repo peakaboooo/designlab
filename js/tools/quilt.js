@@ -132,7 +132,7 @@
     numero: '31',
     nom: 'Quilt',
     famille: 'pixel',
-    description: 'Couvertures en patchwork pixel : blocs traditionnels (moulinet, rondins, étoile), tissus imprimés et coutures.',
+    description: "Un patchwork en pixels, avec ses blocs traditionnels (moulinet, rondins, étoile), ses tissus imprimés et ses coutures.",
     libs: ['Canvas 2D', 'chroma.js'],
     moteur: 'canvas2d',
     fondTransparent: false,

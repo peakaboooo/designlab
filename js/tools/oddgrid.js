@@ -32,21 +32,21 @@
     numero: '01',
     nom: 'Oddgrid',
     famille: 'pixel',
-    description: 'Compositions pixel génératives : grille subdivisée, motifs tramés cellule par cellule.',
+    description: "Une grille qui se recoupe en cellules de plus en plus petites, chacune remplie d'un motif pixel.",
     libs: ['p5.js'],
     moteur: 'p5',
     fondTransparent: true,
     nbCouleurs: 5,
     palette: ['#EDEBE4', '#141414', '#FF3B00', '#1F4BFF', '#FFC700'],
     params: [
-      { cle: 'colonnes', label: 'Colonnes', type: 'range', min: 2, max: 24, pas: 1, defaut: 6 },
-      { cle: 'profondeur', label: 'Subdivisions', type: 'range', min: 0, max: 4, pas: 1, defaut: 2 },
-      { cle: 'division', label: 'Probabilité de découpe', type: 'range', min: 0, max: 1, pas: 0.05, defaut: 0.5 },
-      { cle: 'resolution', label: 'Pixels par cellule', type: 'range', min: 3, max: 24, pas: 1, defaut: 10 },
-      { cle: 'densite', label: 'Densité', type: 'range', min: 0.1, max: 1, pas: 0.05, defaut: 0.9 },
-      { cle: 'gouttiere', label: 'Gouttière', type: 'range', min: 0, max: 0.4, pas: 0.01, defaut: 0.06 },
-      { cle: 'variete', label: 'Variété de motifs', type: 'range', min: 1, max: 9, pas: 1, defaut: 9 },
-      { cle: 'fondCellule', label: 'Fonds de cellule colorés', type: 'toggle', defaut: true }
+      { cle: 'colonnes', groupe: 'Grille', label: 'Colonnes', type: 'range', min: 2, max: 24, pas: 1, defaut: 6 },
+      { cle: 'profondeur', groupe: 'Grille', label: 'Subdivisions', type: 'range', min: 0, max: 4, pas: 1, defaut: 2 },
+      { cle: 'division', groupe: 'Grille', label: 'Probabilité de découpe', type: 'range', min: 0, max: 1, pas: 0.05, defaut: 0.5 },
+      { cle: 'resolution', groupe: 'Motifs', label: 'Pixels par cellule', type: 'range', min: 3, max: 24, pas: 1, defaut: 10 },
+      { cle: 'densite', groupe: 'Motifs', label: 'Densité', type: 'range', min: 0.1, max: 1, pas: 0.05, defaut: 0.9 },
+      { cle: 'gouttiere', groupe: 'Grille', label: 'Gouttière', type: 'range', min: 0, max: 0.4, pas: 0.01, defaut: 0.06 },
+      { cle: 'variete', groupe: 'Motifs', label: 'Variété de motifs', type: 'range', min: 1, max: 9, pas: 1, defaut: 9 },
+      { cle: 'fondCellule', groupe: 'Motifs', label: 'Fonds de cellule colorés', type: 'toggle', defaut: true }
     ],
 
     render: function (p, w, h, P, rng, pal) {

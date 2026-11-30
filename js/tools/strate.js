@@ -14,21 +14,21 @@
     numero: '12',
     nom: 'Strate',
     famille: 'champ',
-    description: 'Coupes géologiques : couches plissées, failles décalées et surface érodée, avec textures de roche.',
+    description: "La coupe d'une falaise : couches plissées, failles qui les décalent, surface usée par l'érosion.",
     libs: ['Canvas 2D', 'bruit simplex'],
     moteur: 'canvas2d',
     fondTransparent: true,
     nbCouleurs: 6,
     palette: ['#E9E4D8', '#2B2118', '#C7793B', '#E3C08D', '#8C5A3C', '#6B7F6A'],
     params: [
-      { cle: 'couches', label: 'Couches', type: 'range', min: 4, max: 40, pas: 1, defaut: 16 },
-      { cle: 'plis', label: 'Plis', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
-      { cle: 'inclinaison', label: 'Pendage', type: 'range', min: -30, max: 30, pas: 1, defaut: 6, unite: '°' },
-      { cle: 'failles', label: 'Failles', type: 'range', min: 0, max: 6, pas: 1, defaut: 2 },
-      { cle: 'rejet', label: 'Rejet des failles', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.4 },
-      { cle: 'relief', label: 'Relief de surface', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
-      { cle: 'textures', label: 'Couches texturées', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.55 },
-      { cle: 'contours', label: 'Contours des couches', type: 'toggle', defaut: true }
+      { cle: 'couches', groupe: 'Couches', label: 'Couches', type: 'range', min: 4, max: 40, pas: 1, defaut: 16 },
+      { cle: 'plis', groupe: 'Couches', label: 'Plis', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
+      { cle: 'inclinaison', groupe: 'Couches', label: 'Pendage', type: 'range', min: -30, max: 30, pas: 1, defaut: 6, unite: '°' },
+      { cle: 'failles', groupe: 'Failles et relief', label: 'Failles', type: 'range', min: 0, max: 6, pas: 1, defaut: 2 },
+      { cle: 'rejet', groupe: 'Failles et relief', label: 'Rejet des failles', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.4 },
+      { cle: 'relief', groupe: 'Failles et relief', label: 'Relief de surface', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
+      { cle: 'textures', groupe: 'Couches', label: 'Couches texturées', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.55 },
+      { cle: 'contours', groupe: 'Couches', label: 'Contours des couches', type: 'toggle', defaut: true }
     ],
 
     render: function (ctx, w, h, P, rng, pal) {

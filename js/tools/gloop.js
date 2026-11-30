@@ -66,7 +66,7 @@
     numero: '26',
     nom: 'Gloop',
     famille: 'vecteur',
-    description: 'Formes liquides en métaballes : gouttes qui fusionnent, coulures et contours imbriqués, export SVG.',
+    description: "Des gouttes qui fusionnent et coulent, cernées de contours emboîtés.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

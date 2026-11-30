@@ -30,7 +30,7 @@
     numero: '10',
     nom: 'Fold',
     famille: 'pixel',
-    description: 'Pixel art en kaléidoscope : un motif tiré au hasard, replié en symétries miroir ou en moulinet.',
+    description: "Un petit motif pixel tiré au hasard, replié en miroir ou en moulinet comme dans un kaléidoscope.",
     libs: ['p5.js'],
     moteur: 'p5',
     fondTransparent: true,

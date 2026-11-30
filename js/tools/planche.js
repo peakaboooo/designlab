@@ -76,7 +76,7 @@
     numero: '27',
     nom: 'Planche',
     famille: 'vecteur',
-    description: "Planche d'autocollants : étoiles, éclairs, cœurs, bulles et blobs avec marge de découpe, un groupe SVG par sticker.",
+    description: "Une planche d'autocollants avec leur marge de découpe. Dans le SVG, chacun est un groupe à part.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

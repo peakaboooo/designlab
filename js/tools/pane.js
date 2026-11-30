@@ -65,7 +65,7 @@
     numero: '39',
     nom: 'Pane',
     famille: 'degrade',
-    description: 'Panneaux de verre en dégradé : grilles, bandes ou arches qui réfractent un même dégradé, export SVG.',
+    description: "Un même dégradé vu à travers des vitres en grille, en bandes ou en arches qui le réfractent.",
     libs: ['Paper.js', 'chroma.js'],
     moteur: 'paper',
     vectoriel: true,

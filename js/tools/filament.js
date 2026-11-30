@@ -11,21 +11,21 @@
     numero: '03',
     nom: 'Filament',
     famille: 'champ',
-    description: 'Champs de fils fluides : des milliers de trajectoires qui suivent un flow field seedé.',
+    description: "Des milliers de fils qui suivent le même courant invisible, jusqu'à dessiner sa forme.",
     libs: ['p5.js', 'bruit simplex'],
     moteur: 'p5',
     fondTransparent: true,
     nbCouleurs: 5,
     palette: ['#111111', '#C6FF00', '#FF2E88', '#00E5FF', '#FFFFFF'],
     params: [
-      { cle: 'fils', label: 'Nombre de fils', type: 'range', min: 50, max: 5000, pas: 50, defaut: 1400 },
-      { cle: 'longueur', label: 'Longueur', type: 'range', min: 10, max: 600, pas: 10, defaut: 180 },
-      { cle: 'echelle', label: 'Échelle du champ', type: 'range', min: 0.3, max: 6, pas: 0.1, defaut: 1.6 },
-      { cle: 'courbure', label: 'Courbure', type: 'range', min: 0.3, max: 6, pas: 0.1, defaut: 2.2 },
-      { cle: 'turbulence', label: 'Turbulence', type: 'range', min: 1, max: 5, pas: 1, defaut: 2 },
-      { cle: 'epaisseur', label: 'Épaisseur', type: 'range', min: 0.2, max: 8, pas: 0.1, defaut: 1.2 },
-      { cle: 'opacite', label: 'Opacité', type: 'range', min: 0.05, max: 1, pas: 0.01, defaut: 0.75 },
-      { cle: 'couleur', label: 'Répartition des couleurs', type: 'select', defaut: 'zones', options: [
+      { cle: 'fils', groupe: 'Fils', label: 'Nombre de fils', type: 'range', min: 50, max: 5000, pas: 50, defaut: 1400 },
+      { cle: 'longueur', groupe: 'Fils', label: 'Longueur', type: 'range', min: 10, max: 600, pas: 10, defaut: 180 },
+      { cle: 'echelle', groupe: 'Champ', label: 'Échelle du champ', type: 'range', min: 0.3, max: 6, pas: 0.1, defaut: 1.6 },
+      { cle: 'courbure', groupe: 'Champ', label: 'Courbure', type: 'range', min: 0.3, max: 6, pas: 0.1, defaut: 2.2 },
+      { cle: 'turbulence', groupe: 'Champ', label: 'Turbulence', type: 'range', min: 1, max: 5, pas: 1, defaut: 2 },
+      { cle: 'epaisseur', groupe: 'Fils', label: 'Épaisseur', type: 'range', min: 0.2, max: 8, pas: 0.1, defaut: 1.2 },
+      { cle: 'opacite', groupe: 'Fils', label: 'Opacité', type: 'range', min: 0.05, max: 1, pas: 0.01, defaut: 0.75 },
+      { cle: 'couleur', groupe: 'Couleur', label: 'Répartition des couleurs', type: 'select', defaut: 'zones', options: [
         { valeur: 'zones', label: 'Par zones' }, { valeur: 'hasard', label: 'Au hasard' }, { valeur: 'direction', label: 'Par direction' }] }
     ],
 

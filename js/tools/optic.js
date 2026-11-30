@@ -37,7 +37,7 @@
     numero: '22',
     nom: 'Optic',
     famille: 'motif',
-    description: 'Rayures à contre-changement : les bandes s’inversent, pivotent ou se resserrent dans des formes imbriquées.',
+    description: "Des rayures qui s'inversent, pivotent ou se resserrent dès qu'elles entrent dans une autre forme.",
     libs: ['Canvas 2D'],
     moteur: 'canvas2d',
     fondTransparent: false,

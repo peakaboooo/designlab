@@ -1,8 +1,8 @@
-# Lab Design
+# DesignLab
  
-Outils de générateurs visuels qui tourne  dans le navigateur : motifs, textures, mosaïques, dégradés… 
+Des générateurs visuels qui tournent dans le navigateur : motifs, textures, mosaïques, dégradés… 
  
-Chaque images est possède une seed, tu peux la partager à n'importe qui il obtiendra le même résultat.
+Chaque image possède une seed : partage-la avec n'importe qui, il obtiendra exactement le même résultat.
  
 **Site : https://peakaboooo.github.io/designlab/**
  
@@ -32,7 +32,7 @@ Chaque images est possède une seed, tu peux la partager à n'importe qui il obt
  
 Les bibliothèques et polices sont embarquées dans `vendor/`, chacune avec sa licence dans `vendor/licences/` :
  
-- **Bibliothèques** : p5.js (LGPL 2.1), Paper.js (MIT), d3-delaunay (ISC), chroma.js (BSD), icônes Carbon d'IBM (Apache 2.0)
+- **Bibliothèques** : p5.js (LGPL 2.1), Paper.js (MIT), d3-delaunay (ISC), chroma.js (BSD), GSAP (licence Standard gratuite de Webflow, non libre), icônes Carbon d'IBM (Apache 2.0)
 - **Cartes** (outil Sonar) : contours des terres Natural Earth 1:50m (domaine public), via world-atlas (ISC)
 - **Polices** : Annotation Mono (interface), Space Grotesk, Space Mono, Archivo Black, Instrument Serif et Dela Gothic One (SIL Open Font License)
 - **Logo** : GL Studio
@@ -41,4 +41,4 @@ Les bibliothèques et polices sont embarquées dans `vendor/`, chacune avec sa l
 
 ## Licence
 
-Le code de Lab Design est sous **WTFPL** (voir `LICENSE`) : fais-en ce que tu veux. Les bibliothèques, polices et données de `vendor/` gardent leur propre licence (voir plus haut).
+Le code de DesignLab est sous **WTFPL** (voir `LICENSE`) : fais-en ce que tu veux. Les bibliothèques, polices et données de `vendor/` gardent leur propre licence (voir plus haut).

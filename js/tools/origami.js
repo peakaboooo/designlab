@@ -16,21 +16,21 @@
     numero: '14',
     nom: 'Origami',
     famille: 'volume',
-    description: 'Papier plié en facettes : triangulation, plis montagne et vallée, éclairage rasant.',
+    description: "Une feuille pliée en facettes, plis montagne et vallée, sous une lumière rasante.",
     libs: ['p5.js', 'd3-delaunay'],
     moteur: 'p5',
     fondTransparent: false,
     nbCouleurs: 6,
     palette: ['#F5F0E6', '#E4572E', '#29335C', '#F3A712', '#A8C686', '#669BBC'],
     params: [
-      { cle: 'points', label: 'Facettes (points)', type: 'range', min: 40, max: 3000, pas: 20, defaut: 520 },
-      { cle: 'regularite', label: 'Régularité', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.45 },
-      { cle: 'plis', label: 'Plis', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.7 },
-      { cle: 'relief', label: 'Relief doux', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.35 },
-      { cle: 'lumiere', label: 'Angle de lumière', type: 'range', min: 0, max: 360, pas: 1, defaut: 135, unite: '°' },
-      { cle: 'contraste', label: 'Contraste', type: 'range', min: 0, max: 1.5, pas: 0.01, defaut: 0.9 },
-      { cle: 'zones', label: 'Zones de couleur', type: 'range', min: 1, max: 5, pas: 1, defaut: 3 },
-      { cle: 'aretes', label: 'Arêtes visibles', type: 'toggle', defaut: true }
+      { cle: 'points', groupe: 'Facettes', label: 'Facettes (points)', type: 'range', min: 40, max: 3000, pas: 20, defaut: 520 },
+      { cle: 'regularite', groupe: 'Facettes', label: 'Régularité', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.45 },
+      { cle: 'plis', groupe: 'Facettes', label: 'Plis', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.7 },
+      { cle: 'relief', groupe: 'Lumière', label: 'Relief doux', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.35 },
+      { cle: 'lumiere', groupe: 'Lumière', label: 'Angle de lumière', type: 'range', min: 0, max: 360, pas: 1, defaut: 135, unite: '°' },
+      { cle: 'contraste', groupe: 'Lumière', label: 'Contraste', type: 'range', min: 0, max: 1.5, pas: 0.01, defaut: 0.9 },
+      { cle: 'zones', groupe: 'Couleur', label: 'Zones de couleur', type: 'range', min: 1, max: 5, pas: 1, defaut: 3 },
+      { cle: 'aretes', groupe: 'Facettes', label: 'Arêtes visibles', type: 'toggle', defaut: true }
     ],
 
     render: function (p, w, h, P, rng, pal) {

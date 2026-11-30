@@ -15,22 +15,22 @@
     numero: '29',
     nom: 'Blot',
     famille: 'impression',
-    description: "Taches d'encre en miroir façon Rorschach : couches transparentes, éclaboussures, défaut de repérage.",
+    description: "Des taches d'encre pliées en miroir, façon Rorschach, avec éclaboussures et repérage décalé.",
     libs: ['Canvas 2D'],
     moteur: 'canvas2d',
     fondTransparent: true,
     nbCouleurs: 5,
     palette: ['#F1ECE0', '#3255A4', '#FF48B0', '#FFD800', '#00A99D'],
     params: [
-      { cle: 'symetrie', label: 'Symétrie', type: 'select', defaut: 'verticale', options: [
+      { cle: 'symetrie', groupe: 'Tache', label: 'Symétrie', type: 'select', defaut: 'verticale', options: [
         { valeur: 'verticale', label: 'Axe vertical' }, { valeur: 'horizontale', label: 'Axe horizontal' }, { valeur: 'double', label: 'Deux axes' }] },
       { cle: 'couches', label: "Couches d'encre", type: 'range', min: 1, max: 4, pas: 1, defaut: 2 },
-      { cle: 'etendue', label: 'Étendue', type: 'range', min: 0.2, max: 1.2, pas: 0.01, defaut: 0.62 },
-      { cle: 'detail', label: 'Détail', type: 'range', min: 1, max: 8, pas: 0.1, defaut: 3 },
-      { cle: 'fluidite', label: 'Fluidité', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
-      { cle: 'eclaboussures', label: 'Éclaboussures', type: 'range', min: 0, max: 80, pas: 1, defaut: 16 },
-      { cle: 'decalage', label: 'Défaut de repérage', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.25 },
-      { cle: 'grain', label: 'Grain du papier', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.25 }
+      { cle: 'etendue', groupe: 'Tache', label: 'Étendue', type: 'range', min: 0.2, max: 1.2, pas: 0.01, defaut: 0.62 },
+      { cle: 'detail', groupe: 'Tache', label: 'Détail', type: 'range', min: 1, max: 8, pas: 0.1, defaut: 3 },
+      { cle: 'fluidite', groupe: 'Tache', label: 'Fluidité', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
+      { cle: 'eclaboussures', groupe: 'Impression', label: 'Éclaboussures', type: 'range', min: 0, max: 80, pas: 1, defaut: 16 },
+      { cle: 'decalage', groupe: 'Impression', label: 'Défaut de repérage', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.25 },
+      { cle: 'grain', groupe: 'Impression', label: 'Grain du papier', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.25 }
     ],
 
     render: function (ctx, w, h, P, rng, pal) {

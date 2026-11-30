@@ -33,7 +33,7 @@
     numero: '16',
     nom: 'Weave',
     famille: 'textile',
-    description: 'Rubans rayés tissés : chaîne et trame entrecroisées en toile, sergé, natté ou satin.',
+    description: "Des rubans rayés qui se croisent en toile, en sergé, en natté ou en satin.",
     libs: ['Canvas 2D'],
     moteur: 'canvas2d',
     fondTransparent: true,

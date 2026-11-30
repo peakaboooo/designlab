@@ -123,7 +123,7 @@
     numero: '35',
     nom: 'Totem',
     famille: 'pixel',
-    description: 'Mâts de créatures en pixels : modules symétriques empilés, avec yeux, ailes et cornes.',
+    description: "Des créatures empilées en mâts, chaque étage symétrique, avec yeux, ailes et cornes.",
     libs: ['Canvas 2D', 'chroma.js'],
     moteur: 'canvas2d',
     fondTransparent: true,

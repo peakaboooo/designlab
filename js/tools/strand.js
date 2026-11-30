@@ -20,7 +20,7 @@
     numero: '38',
     nom: 'Strand',
     famille: 'vecteur',
-    description: 'Tiges ramifiées et perlées : des chaînes qui poussent, se divisent et finissent en bourgeons, export SVG.',
+    description: "Des tiges qui poussent, se divisent et finissent en bourgeons, perle après perle.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

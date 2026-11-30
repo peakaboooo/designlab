@@ -271,7 +271,7 @@
     numero: '41',
     nom: 'News',
     famille: 'impression',
-    description: 'Collage de coupures de journaux superposées : tes titres, ton texte, ciseaux ou déchirures.',
+    description: "Des coupures de journaux collées les unes sur les autres, avec tes titres et ton texte, découpées ou déchirées.",
     libs: ['Canvas 2D', 'polices locales', 'chroma.js'],
     moteur: 'canvas2d',
     polices: true,

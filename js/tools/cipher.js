@@ -47,7 +47,7 @@
     numero: '23',
     nom: 'Cipher',
     famille: 'typo',
-    description: 'Grilles de glyphes inventés : un alphabet imaginaire tiré de la seed, répété comme une écriture, export SVG.',
+    description: "Un alphabet qui n'existe pas, tiré de la seed et aligné comme une vraie écriture.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

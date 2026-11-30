@@ -13,7 +13,7 @@
     numero: '18',
     nom: 'Rise',
     famille: 'vecteur',
-    description: 'Arcs de rayures radiales : soleils levants en bandes concentriques et rayons, export SVG.',
+    description: "Des soleils levants faits de bandes concentriques et de rayons.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

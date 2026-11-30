@@ -82,7 +82,7 @@
     numero: '24',
     nom: 'Tokens',
     famille: 'motif',
-    description: 'Jeux de badges géométriques : jetons à silhouette, anneaux et symbole, en planche ou en vrac, export SVG.',
+    description: "Des jetons géométriques avec leur silhouette, leurs anneaux et leur symbole, en planche ou en vrac.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

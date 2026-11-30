@@ -15,21 +15,21 @@
     numero: '02',
     nom: 'Terrain',
     famille: 'champ',
-    description: 'Paysages en courbes de niveau superposées : paliers découpés, ombres portées, lignes topographiques.',
+    description: "Des paliers découpés comme une maquette en carton, avec leurs ombres et leurs courbes de niveau.",
     libs: ['p5.js', 'bruit simplex'],
     moteur: 'p5',
     fondTransparent: true,
     nbCouleurs: 5,
     palette: ['#E9DCC9', '#3B2F2F', '#C1502E', '#E08E45', '#7A9E7E'],
     params: [
-      { cle: 'echelle', label: 'Échelle du relief', type: 'range', min: 0.5, max: 8, pas: 0.1, defaut: 2.2 },
-      { cle: 'niveaux', label: 'Niveaux', type: 'range', min: 3, max: 32, pas: 1, defaut: 12 },
-      { cle: 'octaves', label: 'Complexité', type: 'range', min: 1, max: 7, pas: 1, defaut: 5 },
-      { cle: 'deformation', label: 'Déformation', type: 'range', min: 0, max: 1.5, pas: 0.05, defaut: 0.4 },
-      { cle: 'contraste', label: 'Contraste', type: 'range', min: 0.4, max: 2.5, pas: 0.05, defaut: 1 },
-      { cle: 'ombre', label: 'Ombre portée', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
-      { cle: 'angle', label: 'Angle de lumière', type: 'range', min: 0, max: 360, pas: 1, defaut: 135, unite: '°' },
-      { cle: 'trait', label: 'Épaisseur des courbes', type: 'range', min: 0, max: 6, pas: 0.1, defaut: 1.2 }
+      { cle: 'echelle', groupe: 'Relief', label: 'Échelle du relief', type: 'range', min: 0.5, max: 8, pas: 0.1, defaut: 2.2 },
+      { cle: 'niveaux', groupe: 'Relief', label: 'Niveaux', type: 'range', min: 3, max: 32, pas: 1, defaut: 12 },
+      { cle: 'octaves', groupe: 'Relief', label: 'Complexité', type: 'range', min: 1, max: 7, pas: 1, defaut: 5 },
+      { cle: 'deformation', groupe: 'Relief', label: 'Déformation', type: 'range', min: 0, max: 1.5, pas: 0.05, defaut: 0.4 },
+      { cle: 'contraste', groupe: 'Relief', label: 'Contraste', type: 'range', min: 0.4, max: 2.5, pas: 0.05, defaut: 1 },
+      { cle: 'ombre', groupe: 'Lumière et trait', label: 'Ombre portée', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
+      { cle: 'angle', groupe: 'Lumière et trait', label: 'Angle de lumière', type: 'range', min: 0, max: 360, pas: 1, defaut: 135, unite: '°' },
+      { cle: 'trait', groupe: 'Lumière et trait', label: 'Épaisseur des courbes', type: 'range', min: 0, max: 6, pas: 0.1, defaut: 1.2 }
     ],
 
     render: function (p, w, h, P, rng, pal) {

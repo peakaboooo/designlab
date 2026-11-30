@@ -24,7 +24,7 @@
     numero: '30',
     nom: 'Ransom',
     famille: 'typo',
-    description: 'Lettre de rançon : chaque lettre découpée dans une police, un papier et une couleur différents.',
+    description: "Ta phrase en lettre anonyme : chaque lettre a sa police, son papier et sa couleur.",
     libs: ['Canvas 2D', 'polices locales', 'chroma.js'],
     moteur: 'canvas2d',
     polices: true,

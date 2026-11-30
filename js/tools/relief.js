@@ -12,7 +12,7 @@
     numero: '17',
     nom: 'Relief',
     famille: 'volume',
-    description: 'Blocs isométriques : colonnes en paliers, trous et faces ombrées, cadrées automatiquement.',
+    description: "Des colonnes de cubes en paliers, avec leurs trous et leurs faces ombrées, vues en isométrie.",
     libs: ['Canvas 2D'],
     moteur: 'canvas2d',
     fondTransparent: true,

@@ -53,22 +53,22 @@
     numero: '20',
     nom: 'Static',
     famille: 'pixel',
-    description: 'Pixels glitchés : tranches décalées, blocs corrompus, canaux séparés et tri de pixels.',
+    description: "Une image qui bugue pour de bon : tranches qui glissent, blocs corrompus, couleurs qui se séparent.",
     libs: ['Canvas 2D'],
     moteur: 'canvas2d',
     fondTransparent: false,
     nbCouleurs: 5,
     palette: ['#0D0D0D', '#FF2E88', '#00E5FF', '#C6FF00', '#F2F2F2'],
     params: [
-      { cle: 'base', label: 'Image de base', type: 'select', defaut: 'mire', options: [
+      { cle: 'base', groupe: 'Image', label: 'Image de base', type: 'select', defaut: 'mire', options: [
         { valeur: 'mire', label: 'Mire de barres' }, { valeur: 'degrade', label: 'Bandes dégradées' }, { valeur: 'formes', label: 'Formes' }] },
-      { cle: 'pixel', label: 'Pixelisation', type: 'range', min: 1, max: 30, pas: 1, defaut: 1 },
-      { cle: 'tranches', label: 'Tranches décalées', type: 'range', min: 0, max: 60, pas: 1, defaut: 14 },
-      { cle: 'decalage', label: 'Amplitude du décalage', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.35 },
-      { cle: 'blocs', label: 'Blocs corrompus', type: 'range', min: 0, max: 40, pas: 1, defaut: 6 },
-      { cle: 'separation', label: 'Séparation RVB', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.3 },
-      { cle: 'tri', label: 'Tri de pixels', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.25 },
-      { cle: 'bruit', label: 'Balayage et bruit', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.3 }
+      { cle: 'pixel', groupe: 'Image', label: 'Pixelisation', type: 'range', min: 1, max: 30, pas: 1, defaut: 1 },
+      { cle: 'tranches', groupe: 'Glitch', label: 'Tranches décalées', type: 'range', min: 0, max: 60, pas: 1, defaut: 14 },
+      { cle: 'decalage', groupe: 'Glitch', label: 'Amplitude du décalage', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.35 },
+      { cle: 'blocs', groupe: 'Glitch', label: 'Blocs corrompus', type: 'range', min: 0, max: 40, pas: 1, defaut: 6 },
+      { cle: 'separation', groupe: 'Signal', label: 'Séparation RVB', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.3 },
+      { cle: 'tri', groupe: 'Signal', label: 'Tri de pixels', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.25 },
+      { cle: 'bruit', groupe: 'Signal', label: 'Balayage et bruit', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.3 }
     ],
 
     render: function (ctx, w, h, P, rng, pal) {

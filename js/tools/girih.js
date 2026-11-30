@@ -321,7 +321,7 @@
     numero: '43',
     nom: 'Girih',
     famille: 'motif',
-    description: 'Ornements en miroir que tu dessines : chaque trait est reflété en 3, 4, 6 ou 8 sens et répété à l\'infini, export SVG.',
+    description: "Tu traces un trait, il se reflète en 3, 4, 6 ou 8 sens et se répète à l'infini.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

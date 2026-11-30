@@ -79,7 +79,7 @@
     numero: '05',
     nom: 'Warp',
     famille: 'motif',
-    description: 'Motifs op-art déformés : rayures, damiers et anneaux gonflés par des lentilles et tordus.',
+    description: "Rayures, damiers et anneaux op-art, gonflés par des loupes et tordus jusqu'au vertige.",
     libs: ['WebGL', 'GLSL'],
     moteur: 'webgl',
     fondTransparent: false,

@@ -37,7 +37,7 @@
     numero: '08',
     nom: 'Specimen',
     famille: 'typo',
-    description: 'Affiches de spécimens typographiques : glyphe géant, alphabet, cascade de corps, grille visible.',
+    description: "L'affiche qui présente une police : un glyphe géant, l'alphabet, les corps en cascade et la grille.",
     libs: ['Canvas 2D', 'polices locales'],
     moteur: 'canvas2d',
     polices: true,

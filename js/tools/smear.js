@@ -38,7 +38,7 @@
     numero: '28',
     nom: 'Smear',
     famille: 'typo',
-    description: 'Un mot tamponné le long d’une trajectoire : traînée extrudée en bandes de couleur, empreinte nette par-dessus.',
+    description: "Un mot tamponné tout au long d'un trajet : la traînée en bandes de couleur, l'empreinte nette par-dessus.",
     libs: ['Canvas 2D', 'polices locales'],
     moteur: 'canvas2d',
     polices: true,

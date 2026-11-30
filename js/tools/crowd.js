@@ -130,7 +130,7 @@
     numero: '42',
     nom: 'Crowd',
     famille: 'volume',
-    description: 'Foules floutées : passants vus du dessus, en plongée ou de face, traînées de pose longue et flou de profondeur.',
+    description: "Une foule de passants en pose longue, vue du dessus, en plongée ou de face, floue en profondeur.",
     libs: ['Canvas 2D', 'chroma.js'],
     moteur: 'canvas2d',
     fondTransparent: false,

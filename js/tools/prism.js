@@ -33,7 +33,7 @@
     numero: '34',
     nom: 'Prism',
     famille: 'pixel',
-    description: 'Aurores boréales en gros pixels : rideaux de lumière striés, tramés avec la palette comme sur un vieil écran.',
+    description: "Des aurores boréales en gros pixels, tramées avec la palette comme sur un vieil écran.",
     libs: ['Canvas 2D', 'chroma.js'],
     moteur: 'canvas2d',
     fondTransparent: false,

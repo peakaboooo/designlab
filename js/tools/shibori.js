@@ -82,7 +82,7 @@
     numero: '15',
     nom: 'Shibori',
     famille: 'textile',
-    description: 'Teinture indigo à réserve : tissu plié, ligaturé ou enroulé, bords qui bavent et trame visible.',
+    description: "Un tissu plié, ligaturé puis trempé dans l'indigo. Les bords bavent, la trame se voit.",
     libs: ['WebGL', 'GLSL'],
     moteur: 'webgl',
     fondTransparent: false,

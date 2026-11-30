@@ -24,6 +24,11 @@
   --accent-rgb: 11, 116, 200;
   --accent-survol: #0A65AF;
   --sur-accent: #FFFFFF;
+  --sur-accent-rgb: 255, 255, 255;
+  /* Voiles sous les fenêtres (noir dans les deux thèmes : on assombrit ce qui est derrière). */
+  --voile: rgba(0, 0, 0, 0.5);
+  --voile-leger: rgba(0, 0, 0, 0.16);
+  --ombre-poignee: 0 1px 2px rgba(0, 0, 0, 0.3);
   --accent-texte: #4AA8F0;    /* accent posé en texte sur les surfaces sombres */
   --anneau: 0 0 0 2px var(--fond), 0 0 0 4px rgba(var(--accent-rgb), 0.85);
   --ombre-flottante: 0 12px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -62,18 +67,13 @@
 
   --duree: 120ms;
 
-  /* Bannière de l'accueil : seule exception au « pas de dégradé », demandée par l'autrice.
-     Rouge, rose, bleu ; mélange « screen » en sombre, « multiply » en clair. */
-  --banniere-base: #120E14;
-  --banniere-rouge: #B8281C;
-  --banniere-rose: #A12E6E;
-  --banniere-bleu: #2A3CB8;
-  --banniere-melange: screen;
-  /* Intensité globale des taches (0 = fond seul, 1 = couleurs pleines). */
-  --banniere-intensite: 0.28;
+  /* Bannière de l'accueil : fond uni neutre (le voile) sous le visuel du jour, rendu par un outil.
+     Intensité = opacité de l'image (0 = fond seul, 1 = image pleine). */
+  --banniere-base: #101010;
+  --banniere-base-rgb: 16, 16, 16;
+  --banniere-intensite: 0.55;
   --banniere-encre: #EDEBE4;
   --banniere-encre-rgb: 237, 235, 228;
-  --banniere-grain: 0.4;
 
   color-scheme: dark;
 }
@@ -96,15 +96,11 @@
   --damier: rgba(var(--encre-rgb), 0.08);
   --point-plan: rgba(var(--encre-rgb), 0.1);
 
-  --banniere-base: #F3EDE8;
-  --banniere-rouge: #FF6A55;
-  --banniere-rose: #FF9DCB;
-  --banniere-bleu: #7D93FF;
-  --banniere-melange: multiply;
-  --banniere-intensite: 0.28;
+  --banniere-base: #F2F2F2;
+  --banniere-base-rgb: 242, 242, 242;
+  --banniere-intensite: 0.5;
   --banniere-encre: #141414;
   --banniere-encre-rgb: 20, 20, 20;
-  --banniere-grain: 1;
 
   color-scheme: light;
 }
@@ -123,6 +119,12 @@ body {
   overflow-x: hidden;
 }
 h1, h2, h3, p { margin: 0; }
+/* Coupures : titres équilibrés, paragraphes sans mot seul en dernière ligne (ignoré si non pris en charge). */
+h1, h2, h3 { text-wrap: balance; }
+p, .carte-desc { text-wrap: pretty; }
+/* Surfaces du navigateur aux couleurs de l'interface : sélection, curseur de saisie, cases natives. */
+::selection { background: rgba(var(--accent-rgb), 0.35); color: var(--encre); }
+:root { caret-color: var(--accent-texte); accent-color: var(--accent); }
 a { color: inherit; }
 button, input, select { font-family: inherit; font-feature-settings: inherit; }
 kbd {
@@ -132,7 +134,9 @@ kbd {
   padding: 0 0.4em;
   border: 1px solid var(--ligne-forte);
   border-radius: var(--rayon-xs);
-  font: 500 0.82em/1 var(--police-mono);
+  /* Taille fixe, pas en em : dans un bouton de 11 ou 12 px, 0,82em tombait sous 10 px.
+     11 px est le plancher de l'interface (les touches restent lisibles en permanence). */
+  font: 500 var(--t-2xs)/1 var(--police-mono);
   color: var(--attenue);
   white-space: nowrap;
 }
@@ -231,7 +235,7 @@ canvas { display: block; }
 }
 .bouton:hover { background: var(--surface-3); border-color: rgba(var(--encre-rgb), 0.24); }
 .bouton:active { background: var(--surface-3); }
-.bouton kbd { margin-left: 2px; font-size: 0.78em; }
+.bouton kbd { margin-left: 2px; }
 .bouton-petit { min-height: var(--h-champ-petit); padding: 0 8px; font-size: var(--t-xs); border-radius: var(--rayon-sm); }
 .bouton-fantome { border-color: transparent; background: transparent; }
 .bouton-fantome:hover { background: var(--surface-2); border-color: transparent; }
@@ -239,7 +243,8 @@ canvas { display: block; }
 .bouton-plein:hover { background: rgba(var(--encre-rgb), 0.86); border-color: transparent; }
 .bouton-accent { border-color: transparent; background: var(--accent); color: var(--sur-accent); }
 .bouton-accent:hover { background: var(--accent-survol); border-color: transparent; }
-.bouton-accent kbd { color: rgba(255, 255, 255, 0.8); border-color: rgba(255, 255, 255, 0.35); }
+/* Touche sur l'accent : blanc plein (à 80 %, elle tombait à 3,7:1, sous le AA). */
+.bouton-accent kbd { color: var(--sur-accent); border-color: rgba(var(--sur-accent-rgb), 0.45); }
 .bouton-large { width: 100%; min-height: 36px; font-size: var(--t-md); }
 .bouton[aria-pressed="true"] { background: var(--surface-3); border-color: rgba(var(--encre-rgb), 0.28); }
 .bouton-fantome[aria-pressed="true"] { background: var(--surface-2); }
@@ -288,9 +293,8 @@ canvas { display: block; }
   padding: clamp(40px, 7vw, 96px) clamp(20px, 3vw, 40px) clamp(24px, 3vw, 36px);
   border: 1px solid var(--ligne);
   border-radius: var(--rayon-xl);
-  /* Bannière : taches qui dérivent façon lampe à lave (.banniere-lave) sur un fond presque
-     neutre, puis un grain en surimpression (::before). Tout en CSS : nette à toute largeur,
-     aucun fichier image, fonctionne en file://. L'encre locale suit la bannière. */
+  /* Bannière : le visuel du jour (.banniere-visuel, un canvas rendu par un outil) sur un fond
+     uni qui fait voile. Aucun fichier image, fonctionne en file://. L'encre locale suit la bannière. */
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -301,93 +305,74 @@ canvas { display: block; }
   color: var(--encre);
   background: var(--banniere-base);
 }
-/* Lampe à lave : chaque tache suit son propre parcours, avec une durée différente (nombres
-   premiers) : les trajets ne se recalent presque jamais, le mouvement paraît aléatoire.
-   Seul transform est animé (composité par le GPU, aucun recalcul de mise en page). */
-.banniere-lave {
+/* Fond : le visuel du jour, un vrai rendu d'outil (app.js) en « cover » sur toute la bannière.
+   Son opacité (--banniere-intensite) règle le compromis image / lisibilité du titre : le fond
+   uni de la bannière fait voile. Dérive très lente (transform seul, composité par le GPU) pour
+   garder le mouvement voulu par l'autrice ; l'image apparaît en fondu une fois calculée. */
+.banniere-visuel {
   position: absolute;
   inset: 0;
   z-index: -2;
-  opacity: var(--banniere-intensite);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
   pointer-events: none;
+  transform: scale(1.08);
+  transition: opacity 900ms ease-out;
+  animation: derive 83s ease-in-out infinite alternate;
 }
-.banniere-lave span {
-  position: absolute;
-  width: 62%;
-  height: 170%;
-  background: radial-gradient(closest-side, var(--c) 0%, var(--c) 30%, transparent 100%);
-  mix-blend-mode: var(--banniere-melange);
-  will-change: transform;
-  animation: var(--anim) var(--duree-lave) ease-in-out infinite alternate;
+.banniere-visuel.pret { opacity: var(--banniere-intensite); }
+@keyframes derive {
+  0%   { transform: scale(1.08) translate(0, 0); }
+  50%  { transform: scale(1.14) translate(-2.5%, 1.5%); }
+  100% { transform: scale(1.1) translate(2%, -1.5%); }
 }
-/* Six taches : une grande par couleur (bleu à gauche, rose au centre, rouge à droite) pour que
-   chaque teinte ait sa zone, plus trois petites qui traversent et créent les mélanges. Aucune petite tache bleue à droite :
-   bleu × rouge en « produit » donne un violet foncé où le texte d'intro deviendrait illisible. */
-.banniere-lave span:nth-child(1) { --c: var(--banniere-bleu);  left: -12%; top: -50%; --anim: lave-a; --duree-lave: 59s; }
-.banniere-lave span:nth-child(2) { --c: var(--banniere-rouge); left: 56%;  top: -55%; --anim: lave-b; --duree-lave: 67s; }
-.banniere-lave span:nth-child(3) { --c: var(--banniere-rose);  left: 22%;  top: -5%;  --anim: lave-c; --duree-lave: 79s; }
-.banniere-lave span:nth-child(4) { --c: var(--banniere-rose);   left: 68%;  top: 25%;  --anim: lave-d; --duree-lave: 89s; width: 34%; height: 110%; }
-.banniere-lave span:nth-child(5) { --c: var(--banniere-rouge); left: 2%;   top: 40%;  --anim: lave-e; --duree-lave: 71s; width: 30%; height: 95%; }
-.banniere-lave span:nth-child(6) { --c: var(--banniere-rose);  left: 82%;  top: -30%; --anim: lave-f; --duree-lave: 83s; width: 28%; height: 100%; }
-@keyframes lave-a {
-  0%   { transform: translate(0, 0) scale(1); }
-  30%  { transform: translate(18%, 16%) scale(1.12); }
-  65%  { transform: translate(6%, 30%) scale(0.92); }
-  100% { transform: translate(26%, 8%) scale(1.05); }
+/* Format déplacé dans la fenêtre d'export (export.js) : sans le retrait du panneau. */
+.export-format .bloc-corps { padding: 0; }
+/* Le visuel du jour peut être très chargé (op-art, rayures) : les textes courts de la bannière
+   sont surlignés ligne à ligne du fond uni (comme une légende imprimée), pour rester lisibles
+   quel que soit l'outil du jour, sans poser une carte dans la carte. Le grand titre tient seul. */
+.accueil-cote { display: grid; gap: var(--e3); justify-items: start; }
+.accueil-intro span,
+.visuel-legende,
+.titre-signature span {
+  padding: 3px 8px;
+  border-radius: var(--rayon-xs);
+  background: rgba(var(--banniere-base-rgb), 0.86);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-@keyframes lave-b {
-  0%   { transform: translate(0, 0) scale(1.05); }
-  40%  { transform: translate(-24%, 26%) scale(0.9); }
-  70%  { transform: translate(-10%, 8%) scale(1.15); }
-  100% { transform: translate(-32%, 30%) scale(1); }
+/* Légende du fond : dit d'où vient l'image et ouvre l'atelier dessus (même seed, même format). */
+.visuel-legende {
+  display: inline;
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  color: var(--attenue);
+  text-decoration: none;
+  transition: color var(--duree);
 }
-@keyframes lave-c {
-  0%   { transform: translate(0, 0) scale(0.95); }
-  35%  { transform: translate(26%, -24%) scale(1.1); }
-  75%  { transform: translate(-14%, -12%) scale(1); }
-  100% { transform: translate(14%, -30%) scale(1.15); }
-}
-@keyframes lave-d {
-  0%   { transform: translate(0, 0) scale(1); }
-  45%  { transform: translate(-90%, -40%) scale(1.25); }
-  100% { transform: translate(-40%, -60%) scale(0.85); }
-}
-@keyframes lave-e {
-  0%   { transform: translate(0, 0) scale(0.9); }
-  50%  { transform: translate(120%, -50%) scale(1.2); }
-  100% { transform: translate(60%, -80%) scale(1); }
-}
-@keyframes lave-f {
-  0%   { transform: translate(0, 0) scale(1.1); }
-  40%  { transform: translate(-110%, 60%) scale(0.85); }
-  100% { transform: translate(-160%, 20%) scale(1.15); }
-}
+.visuel-legende strong { font-weight: 600; color: var(--encre); }
+.visuel-legende .icone { width: 12px; height: 12px; margin-left: 4px; vertical-align: -2px; }
+.visuel-legende:hover { color: var(--encre); text-decoration: underline; text-underline-offset: 3px; }
 /* Curseur d'intensité, en haut à droite de la bannière, hors de la grille (position absolue)
    pour ne pas déplacer le titre ni l'intro. */
 .banniere-reglage {
   position: absolute;
   top: var(--e4);
   right: var(--e4);
-  width: clamp(150px, 16vw, 200px);
-}
-/* Grain : bruit fractal SVG en niveaux de gris, mélangé en « overlay » sur le dégradé. */
-.accueil-tete::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--banniere-grain);
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
+  width: clamp(170px, 18vw, 220px);
+  /* Même plaque que l'intro : la piste de 1 px disparaîtrait sur un visuel rayé. */
+  padding: var(--e2) var(--e3) var(--e3);
+  border-radius: var(--rayon);
+  background: rgba(var(--banniere-base-rgb), 0.86);
 }
 /* Annonce du dernier générateur : pastille cliquable sur toute la largeur du bas de la bannière
    (dernière rangée de sa grille), sur verre léger pour rester lisible sur le dégradé. */
 .nouveaute {
   grid-column: 1 / -1;
   order: 5; /* après le curseur d'intensité, qui repasse dans le flux sur mobile (order: 3) */
-  justify-self: start;
+  width: fit-content;
   display: flex;
   align-items: center;
   max-width: min(640px, 100%);
@@ -447,7 +432,7 @@ canvas { display: block; }
   font-weight: 500;
   color: var(--attenue);
 }
-.accueil-intro { font-size: clamp(14px, 1.2vw, 16px); line-height: 1.55; max-width: 36ch; }
+.accueil-intro { font-size: clamp(14px, 1.2vw, 16px); line-height: 1.85; max-width: 36ch; } /* interligne large : place pour le surlignage ligne à ligne */
 
 /* Barre de filtres : une bande d'outils, comme une barre d'options. */
 .filtres {
@@ -470,7 +455,8 @@ canvas { display: block; }
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 1 280px;
+  /* 320 px : avec Annotation Mono (chasse fixe), « Filtrer : nom, technique… » + loupe + « Ctrl K » ne tenait pas en 280. */
+  flex: 0 1 320px;
   min-width: 200px;
 }
 .filtre-icone { position: absolute; left: 9px; display: inline-flex; color: var(--attenue); pointer-events: none; }
@@ -584,7 +570,11 @@ canvas { display: block; }
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--rayon-sm);
-  background: var(--surface-2);
+  /* En attendant le rendu (vignettes calculées à l'arrivée à l'écran) : la trame du plan de
+     travail, pas une case grise vide. Le canvas transparent la laisse voir tant qu'il est vide. */
+  background-color: var(--surface-2);
+  background-image: radial-gradient(var(--point-plan) 1px, transparent 1.2px);
+  background-size: 12px 12px;
 }
 .carte-vignette canvas { width: 100%; height: 100%; }
 .carte-corps { order: 3; padding: 6px 6px 6px; display: grid; gap: 3px; }
@@ -611,21 +601,22 @@ canvas { display: block; }
   gap: var(--e2);
   grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 150px), calc(10% - var(--e2))), 1fr));
 }
-[data-affichage="planche"] .carte { padding: 4px; }
-[data-affichage="planche"] .carte-tete {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1;
-  padding: 2px 6px;
-  border-radius: var(--rayon-xs);
-  background: rgba(var(--fond-rgb), 0.82);
+/* Planche : vignette seule, puis « numéro nom » sur une ligne. Le numéro ne se pose plus sur
+   l'image (il cachait une partie des visuels typographiques, ex. Specimen). */
+[data-affichage="planche"] .carte {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 6px;
+  padding: 4px;
 }
+[data-affichage="planche"] .carte-vignette { grid-column: 1 / -1; }
+[data-affichage="planche"] .carte-tete { grid-column: 1; grid-row: 2; padding: 6px 0 2px 4px; }
 [data-affichage="planche"] .carte-tete .etiquette,
 [data-affichage="planche"] .carte-desc,
 [data-affichage="planche"] .carte-libs { display: none; }
 [data-affichage="planche"] .carte-num { color: var(--encre); }
-[data-affichage="planche"] .carte-corps { padding: 6px 4px 2px; }
+[data-affichage="planche"] .carte-corps { grid-column: 2; grid-row: 2; padding: 6px 4px 2px 0; }
 [data-affichage="planche"] .carte-nom { font-size: var(--t-sm); }
 
 /* Liste : une ligne par outil, vignette | numéro | texte complet. */
@@ -634,18 +625,21 @@ canvas { display: block; }
 .grille-outils[data-affichage="liste"] { gap: var(--e2); }
 [data-affichage="liste"] .carte {
   display: grid;
-  grid-template-columns: clamp(80px, 9vw, 120px) minmax(0, 1fr) auto;
+  /* Vignette | numéro et genre | texte : sans colonne poussée à droite, pas de grand vide
+     entre la description et le bord. */
+  grid-template-columns: clamp(80px, 9vw, 120px) 7.5em minmax(0, 1fr);
   align-items: center;
   gap: var(--e4);
 }
 [data-affichage="liste"] .carte-vignette { grid-column: 1; grid-row: 1; }
-[data-affichage="liste"] .carte-corps { grid-column: 2; grid-row: 1; padding: var(--e2) 0; }
+[data-affichage="liste"] .carte-corps { grid-column: 3; grid-row: 1; padding: var(--e2) var(--e3) var(--e2) 0; }
 [data-affichage="liste"] .carte-tete {
-  grid-column: 3;
+  grid-column: 2;
   grid-row: 1;
   flex-direction: column;
-  align-items: flex-end;
-  padding: var(--e2) var(--e3);
+  align-items: flex-start;
+  gap: var(--e1);
+  padding: var(--e2) 0;
 }
 [data-affichage="liste"] .carte-desc { max-width: 72ch; }
 [data-affichage="liste"] .carte-export { display: block; font: 400 var(--t-2xs)/1.4 var(--police-mono); color: var(--attenue); }
@@ -782,9 +776,10 @@ canvas { display: block; }
 .rail-bouton .icone { width: 18px; height: 18px; }
 .rail-bouton:hover { background: var(--surface-2); color: var(--encre); }
 /* Touche du raccourci, toujours visible sous l'icône (le libellé complet est dans l'infobulle). */
-.rail-touche { min-height: 15px; padding: 0 4px; font-size: 9.5px; }
+/* 11 px comme toute touche ; marge réduite à 3 px pour que « Espace » tienne dans les 50 px du bouton. */
+.rail-touche { padding: 0 3px; }
 .rail-bouton:hover .rail-touche { color: var(--encre); }
-.rail-bouton.actif .rail-touche { color: var(--sur-accent); border-color: rgba(255, 255, 255, 0.5); }
+.rail-bouton.actif .rail-touche { color: var(--sur-accent); border-color: rgba(var(--sur-accent-rgb), 0.5); }
 .rail-bouton[aria-pressed="true"] { color: var(--accent-texte); }
 /* Touche utilisée : le bouton s'allume un instant (apprend les raccourcis sans lire de liste). */
 .rail-bouton.actif { background: var(--accent); color: var(--sur-accent); }
@@ -840,6 +835,75 @@ canvas { display: block; }
   background-size: 16px 16px;
   background-position: 0 0, 8px 8px;
 }
+/* Tirage en mosaïque (mouvements.js) : tuiles de l'image d'avant, posées sur l'aperçu. */
+.tirage { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; }
+.tirage canvas { position: absolute; display: block; backface-visibility: hidden; will-change: transform; }
+/* Palette en jeu de cartes : calque posé sur une nuance (rouleau ou carte retournée). */
+.nuance { position: relative; }
+.nuance-calque {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: var(--rayon-sm);
+  box-shadow: inset 0 0 0 1px var(--ligne-forte);
+}
+.nuance-bande { display: flex; flex-direction: column; height: 700%; }
+.nuance-bande span { flex: 1; }
+
+/* Calque du fondu enchaîné (app.js, fonduDepuis) : l'image d'avant, posée sur l'aperçu,
+   s'efface pendant que la composition neuve se dessine dessous. */
+.apercu-fondu { position: absolute; top: 0; left: 0; pointer-events: none; border-radius: inherit; }
+
+/* ---------- Morphing vignette ↔ atelier (View Transitions, app.js) ----------
+   L'image vole de sa vignette au plan de travail (groupe dl-visuel) ; autour, l'atelier
+   s'assemble : barre d'options d'en haut, rail de la gauche, panneaux de la droite, avec un
+   léger décalage pour que l'œil suive l'image d'abord. Au retour, les mêmes pièces repartent
+   vers leur bord pendant que l'aperçu redevient vignette. Courbe exponentielle douce :
+   départ vif, arrivée posée. Sans l'API, ces règles ne s'appliquent à rien. */
+.options { view-transition-name: dl-options; }
+.rail { view-transition-name: dl-rail; }
+.panneau { view-transition-name: dl-panneau; }
+.statut { view-transition-name: dl-statut; }
+::view-transition-group(dl-visuel) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+/* Vignette carrée → aperçu au format de l'outil : l'image est recadrée, jamais déformée.
+   Pas de fondu croisé pendant le vol (au retour, les deux images diffèrent : on verrait une
+   double exposition) : l'image de départ porte le vol, celle d'arrivée la relaie à la fin. */
+::view-transition-old(dl-visuel),
+::view-transition-new(dl-visuel) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+  mix-blend-mode: normal;
+  animation-duration: 520ms;
+  animation-timing-function: linear;
+}
+::view-transition-old(dl-visuel) { animation-name: vt-image-sortante; }
+::view-transition-new(dl-visuel) { animation-name: vt-image-entrante; }
+@keyframes vt-image-sortante { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes vt-image-entrante { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
+::view-transition-old(root) { animation: vt-sortie 200ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-entree 320ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both; }
+::view-transition-new(dl-options) { animation: vt-depuis-haut 420ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+::view-transition-new(dl-rail) { animation: vt-depuis-gauche 420ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both; }
+::view-transition-new(dl-panneau) { animation: vt-depuis-droite 480ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+::view-transition-new(dl-statut) { animation: vt-entree 360ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both; }
+::view-transition-old(dl-options) { animation: vt-vers-haut 220ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-old(dl-rail) { animation: vt-vers-gauche 220ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-old(dl-panneau) { animation: vt-vers-droite 240ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-old(dl-statut) { animation: vt-sortie 160ms linear both; }
+@keyframes vt-entree { from { opacity: 0; } }
+@keyframes vt-sortie { to { opacity: 0; } }
+@keyframes vt-depuis-haut { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-depuis-gauche { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes vt-depuis-droite { from { opacity: 0; transform: translateX(28px); } }
+@keyframes vt-vers-haut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-vers-gauche { to { opacity: 0; transform: translateX(-12px); } }
+@keyframes vt-vers-droite { to { opacity: 0; transform: translateX(20px); } }
+
 /* Nouvelle composition au lancement d'un outil : courte apparition (fondu + léger zoom). */
 .scene-cadre.revele canvas { animation: reveler 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes reveler {
@@ -1027,11 +1091,11 @@ select option { background: var(--surface-2); color: var(--encre); }
   height: 14px;
   border-radius: 50%;
   background: var(--surface-2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--ombre-poignee);
   transition: transform var(--duree);
 }
 .interrupteur:checked { background: var(--accent); }
-.interrupteur:checked::after { transform: translateX(12px); background: #FFFFFF; }
+.interrupteur:checked::after { transform: translateX(12px); background: var(--sur-accent); }
 .interrupteur:disabled { opacity: 0.4; cursor: not-allowed; }
 .case:has(.interrupteur:disabled) { cursor: not-allowed; }
 
@@ -1144,8 +1208,8 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
 .nuance input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .nuance input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 0; }
 .nuance input[type="color"]::-moz-color-swatch { border: 0; border-radius: 0; }
-.nuance-role { font-size: 10px; text-align: center; color: var(--attenue); }
-.nuance .bouton { min-height: 20px; padding: 0; font-size: 10px; border-radius: var(--rayon-xs); }
+.nuance-role { font-size: var(--t-2xs); text-align: center; color: var(--attenue); }
+.nuance .bouton { min-height: 20px; padding: 0; font-size: var(--t-2xs); border-radius: var(--rayon-xs); }
 .palette-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
 .format-perso { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--attenue); }
@@ -1193,7 +1257,7 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
   border-radius: var(--rayon-xs);
   background: rgba(var(--fond-rgb), 0.85);
   color: var(--encre);
-  font: 500 11px/1 var(--police-texte);
+  font: 500 var(--t-2xs)/1 var(--police-texte);
   cursor: pointer;
 }
 
@@ -1221,9 +1285,9 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
   -webkit-backdrop-filter: blur(22px) saturate(1.6);
   backdrop-filter: blur(22px) saturate(1.6);
   color: var(--encre);
-  box-shadow: var(--ombre-flottante), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: var(--ombre-flottante), inset 0 1px 0 rgba(var(--sur-accent-rgb), 0.1);
 }
-.retouche::backdrop { background: rgba(0, 0, 0, 0.16); }
+.retouche::backdrop { background: var(--voile-leger); }
 .retouche-corps { display: grid; gap: var(--e3); padding: var(--e4); }
 .retouche-tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e3); }
 .retouche-tete h2 { font: 600 var(--t-md)/1.2 var(--police-texte); letter-spacing: -0.01em; }
@@ -1246,7 +1310,7 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
   color: var(--encre);
   box-shadow: var(--ombre-flottante);
 }
-.modale::backdrop { background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.modale::backdrop { background: var(--voile); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .modale-corps { display: grid; gap: var(--e4); padding: var(--e5); }
 .modale-tete { display: flex; justify-content: space-between; align-items: center; gap: var(--e3); }
 .modale-tete h2 { font: 600 17px/1.2 var(--police-texte); letter-spacing: -0.01em; }
@@ -1264,11 +1328,58 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
 }
 .export-resume { font: 400 var(--t-xs)/1.55 var(--police-mono); color: var(--attenue); overflow-wrap: anywhere; }
 .progression { display: grid; gap: var(--e2); }
+/* Chantier de l'export : l'image réelle, sur le damier (la transparence se voit), avec le cadre
+   de la tuile qui vient d'être calculée et la loupe à 100 %. */
+.chantier { position: relative; justify-self: center; line-height: 0; }
+.chantier-image {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--ligne-forte);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, var(--damier) 25%, transparent 25%, transparent 75%, var(--damier) 75%),
+    linear-gradient(45deg, var(--damier) 25%, transparent 25%, transparent 75%, var(--damier) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.chantier-tuile {
+  position: absolute;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 1px rgba(var(--accent-rgb), 0.35);
+  transition: left 90ms linear, top 90ms linear;
+}
+.loupe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 132px;
+  height: 132px;
+  pointer-events: none;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--ligne-forte), var(--ombre-flottante);
+  background: var(--surface);
+}
+.loupe canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.loupe-echelle {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  border-radius: var(--rayon-xs);
+  background: rgba(var(--fond-rgb), 0.82);
+  font: 500 var(--t-2xs)/1 var(--police-mono);
+  color: var(--encre);
+}
+.chantier-aide { font-size: var(--t-xs); color: var(--attenue); text-align: center; }
 .progression-barre { height: 4px; overflow: hidden; border-radius: 999px; background: var(--piste); }
 .progression-barre span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width var(--duree); }
 /* Étape sans avancement mesurable (rendu synchrone) : un segment fait des allers-retours. */
 .progression-barre.indetermine span { width: 30%; animation: navette 1s ease-in-out infinite alternate; }
 @keyframes navette { from { transform: translateX(-10%); } to { transform: translateX(343%); } }
+@keyframes respiration { from { opacity: 0.35; } to { opacity: 1; } }
 #export-etape { font-size: var(--t-xs); color: var(--attenue); }
 
 /* ---------- Sans JS ---------- */
@@ -1320,12 +1431,14 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
   [data-affichage="liste"] .carte { grid-template-columns: 72px minmax(0, 1fr); }
   [data-affichage="liste"] .carte-tete { grid-column: 2; grid-row: 2; flex-direction: row; justify-content: flex-start; padding: 0 0 var(--e2); }
   [data-affichage="liste"] .carte-vignette { grid-row: 1 / span 2; }
+  [data-affichage="liste"] .carte-corps { grid-column: 2; grid-row: 1; padding-right: 0; }
 }
 
 @media (max-width: 520px) {
   .filtre-recherche { flex: 1 1 100%; }
   .filtre-groupe { flex-wrap: wrap; }
   .filtre-titre { flex-basis: 100%; }
+  .filtre-groupe-affichage { margin-left: 0; }
   /* Affichage : icône seule ; le libellé reste lu par les lecteurs d'écran. */
   .filtre-affichage .libelle {
     position: absolute;
@@ -1342,13 +1455,39 @@ canvas.dessinable { cursor: crosshair; touch-action: none; }
   .options kbd, .historique-actions kbd, .palette-actions kbd, .pinceaux kbd { display: none; }
 }
 
+/* Écran tactile (doigt, quelle que soit la largeur : téléphone, tablette, PC tactile).
+   La densité Toolcraft (champs de 28 px, sliders de 18 px) est faite pour la souris ; au doigt,
+   chaque cible passe à 36 px au moins, le rail à 44 px. La souris garde l'interface dense.
+   Placé après les requêtes de largeur : à spécificité égale, ces tailles l'emportent. */
+@media (pointer: coarse) {
+  :root {
+    --h-champ: 40px;
+    --h-champ-petit: 36px;
+  }
+  /* Slider : la piste reste fine, la zone de prise et la poignée grandissent. */
+  input[type="range"] { height: 36px; }
+  input[type="range"]::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -7.5px; }
+  input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; }
+  input[type="range"]:hover::-webkit-slider-thumb { transform: none; }
+  input[type="range"]:hover::-moz-range-thumb { transform: none; }
+  /* Valeur éditable : sans survol, son cadre doit se voir pour qu'on sache qu'on peut la toucher. */
+  .ctl-entete { min-height: 32px; }
+  .ctl-entete input.ctl-valeur { min-height: 32px; border-color: var(--ligne-forte); }
+  .segment { min-height: 36px; }
+  .nuance .bouton { min-height: 36px; }
+  .rail-bouton { width: 44px; min-height: 44px; }
+}
+
 /* Mouvement réduit : on coupe les transitions et animations, pas seulement on les ralentit. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  /* Exception voulue par l'autrice : la bannière lave bouge partout, y compris sous Windows
-     avec « Effets d'animation » désactivé. Dérive très lente (59 à 89 s), sans clignotement ni
+  /* Exception voulue : le fond de la bannière bouge partout, même quand le système
+     demande moins d'animations. Dérive très lente (83 s), sans clignotement ni
      déplacement de contenu. Sélecteur plus spécifique que * : il l'emporte malgré !important. */
-  .banniere-lave span { animation: var(--anim) var(--duree-lave) ease-in-out infinite alternate !important; }
+  .banniere-visuel { animation: derive 83s ease-in-out infinite alternate !important; }
+  /* Export sans avancement mesurable : figée, la navette ressemblait à une barre bloquée à 30 %.
+     Barre pleine qui respire en opacité : aucun déplacement, mais on voit que le calcul continue. */
+  .progression-barre.indetermine span { width: 100%; transform: none; animation: respiration 1.6s ease-in-out infinite alternate !important; }
   input[type="range"]:hover::-webkit-slider-thumb,
   input[type="range"]:active::-webkit-slider-thumb { transform: none; }
 }

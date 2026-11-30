@@ -206,7 +206,8 @@
             ctx2.drawImage(glCanvas, ox, oy);
             n++;
             if (total > 1) {
-              if (progression) progression(n / total);
+              // 2e argument : la tuile qu'on vient de poser, pour la montrer telle quelle (export.js).
+              if (progression) progression(n / total, { canvas: sortie, x: ox, y: oy, w: tw, h: th });
               await DL.ceder();
             }
           }
@@ -283,7 +284,8 @@
      etat = { seed, params, couleurs, transparent }
      opts.dediee : surface neuve détruite après (export HD)
      opts.vers(canvas) : appelé avec le résultat tant que la surface est réservée (pour recopier)
-     opts.progression(fraction) : avancement (rendu WebGL par tuiles) */
+     opts.progression(fraction, tuile) : avancement (rendu WebGL par tuiles) ; tuile = { canvas, x, y, w, h },
+       la zone de la sortie qui vient d'être calculée */
   DL.rendre = async function (outil, etat, w, h, opts) {
     opts = opts || {};
     w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));

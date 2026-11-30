@@ -31,7 +31,7 @@
     numero: '36',
     nom: 'Atlas',
     famille: 'typo',
-    description: 'Cartes imaginaires en caractères : relief, forêts, rivières et villes nommées, avec légende et rose des vents.',
+    description: "Un pays imaginaire tracé en caractères, avec ses forêts, ses rivières, ses villes et sa légende.",
     libs: ['Canvas 2D', 'polices locales'],
     moteur: 'canvas2d',
     polices: true,

@@ -340,7 +340,7 @@
     numero: '40',
     nom: 'Stipple',
     famille: 'impression',
-    description: 'Portraits en pointillé : ta photo (importée, elle reste sur ton appareil) ou un sujet généré, en milliers de points.',
+    description: "Ta photo, ou un sujet généré, redessinée en milliers de points. L'image ne quitte pas ton appareil.",
     libs: ['Canvas 2D', 'd3-delaunay'],
     moteur: 'canvas2d',
     fondTransparent: true,
@@ -348,7 +348,7 @@
     palette: ['#F3EEE4', '#161616', '#C8452F'],
     params: [
       { cle: 'image', label: 'Image', type: 'image', defaut: '' },
-      { cle: 'sujet', label: 'Sujet sans image', type: 'select', defaut: 'buste', options: [
+      { cle: 'sujet', label: 'Sujet sans image', type: 'select', defaut: 'spheres', options: [
         { valeur: 'buste', label: 'Buste' }, { valeur: 'spheres', label: 'Sphères' }, { valeur: 'drape', label: 'Drapé' }] },
       { cle: 'points', label: 'Points', type: 'range', min: 1000, max: 30000, pas: 500, defaut: 9000 },
       { cle: 'regularite', label: 'Régularité', type: 'range', min: 0, max: 20, pas: 1, defaut: 10 },

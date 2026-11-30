@@ -12,21 +12,21 @@
     numero: '19',
     nom: 'Dahlia',
     famille: 'motif',
-    description: 'Explosions de chrysanthèmes : couronnes de pétales effilés, enroulés, en dégradé du cœur à la pointe.',
+    description: "Des fleurs qui éclatent en couronnes de pétales fins, plus claires du cœur vers la pointe.",
     libs: ['p5.js'],
     moteur: 'p5',
     fondTransparent: true,
     nbCouleurs: 5,
     palette: ['#1B1A2E', '#FF6B9A', '#FFD166', '#06D6A0', '#F8F4E3'],
     params: [
-      { cle: 'fleurs', label: 'Fleurs', type: 'range', min: 1, max: 9, pas: 1, defaut: 3 },
-      { cle: 'petales', label: 'Pétales par fleur', type: 'range', min: 20, max: 400, pas: 10, defaut: 150 },
-      { cle: 'couronnes', label: 'Couronnes', type: 'range', min: 1, max: 6, pas: 1, defaut: 3 },
-      { cle: 'longueur', label: 'Taille', type: 'range', min: 0.2, max: 1, pas: 0.01, defaut: 0.65 },
-      { cle: 'courbure', label: 'Enroulement', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.3 },
-      { cle: 'finesse', label: 'Largeur des pétales', type: 'range', min: 0.1, max: 1, pas: 0.01, defaut: 0.65 },
-      { cle: 'dispersion', label: 'Dispersion', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.7 },
-      { cle: 'pointes', label: 'Pointes lumineuses', type: 'toggle', defaut: true }
+      { cle: 'fleurs', groupe: 'Fleurs', label: 'Fleurs', type: 'range', min: 1, max: 9, pas: 1, defaut: 3 },
+      { cle: 'petales', groupe: 'Pétales', label: 'Pétales par fleur', type: 'range', min: 20, max: 400, pas: 10, defaut: 150 },
+      { cle: 'couronnes', groupe: 'Pétales', label: 'Couronnes', type: 'range', min: 1, max: 6, pas: 1, defaut: 3 },
+      { cle: 'longueur', groupe: 'Pétales', label: 'Taille', type: 'range', min: 0.2, max: 1, pas: 0.01, defaut: 0.65 },
+      { cle: 'courbure', groupe: 'Pétales', label: 'Enroulement', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.3 },
+      { cle: 'finesse', groupe: 'Pétales', label: 'Largeur des pétales', type: 'range', min: 0.1, max: 1, pas: 0.01, defaut: 0.65 },
+      { cle: 'dispersion', groupe: 'Fleurs', label: 'Dispersion', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.7 },
+      { cle: 'pointes', groupe: 'Pétales', label: 'Pointes lumineuses', type: 'toggle', defaut: true }
     ],
 
     render: function (p, w, h, P, rng, pal) {

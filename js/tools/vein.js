@@ -34,7 +34,7 @@
     numero: '09',
     nom: 'Vein',
     famille: 'vecteur',
-    description: 'Marbrures de papier découpé : cellules de Voronoi remplies de veines ondulées, export SVG.',
+    description: "Du papier marbré découpé en cellules, chacune parcourue de veines qui ondulent.",
     libs: ['Paper.js', 'd3-delaunay'],
     moteur: 'paper',
     vectoriel: true,
@@ -42,14 +42,14 @@
     nbCouleurs: 5,
     palette: ['#F6F1E7', '#1C2541', '#B23A48', '#E3B23C', '#5B8E7D'],
     params: [
-      { cle: 'cellules', label: 'Cellules', type: 'range', min: 1, max: 80, pas: 1, defaut: 16 },
-      { cle: 'relaxation', label: 'Régularité', type: 'range', min: 0, max: 5, pas: 1, defaut: 2 },
-      { cle: 'bandes', label: 'Veines par cellule', type: 'range', min: 2, max: 40, pas: 1, defaut: 11 },
-      { cle: 'ondulation', label: 'Ondulation', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.45 },
-      { cle: 'remous', label: 'Remous', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
+      { cle: 'cellules', groupe: 'Cellules', label: 'Cellules', type: 'range', min: 1, max: 80, pas: 1, defaut: 16 },
+      { cle: 'relaxation', groupe: 'Cellules', label: 'Régularité', type: 'range', min: 0, max: 5, pas: 1, defaut: 2 },
+      { cle: 'bandes', groupe: 'Veines', label: 'Veines par cellule', type: 'range', min: 2, max: 40, pas: 1, defaut: 11 },
+      { cle: 'ondulation', groupe: 'Veines', label: 'Ondulation', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.45 },
+      { cle: 'remous', groupe: 'Veines', label: 'Remous', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.5 },
       { cle: 'variation', label: "Variation d'angle", type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.6 },
-      { cle: 'gouttiere', label: 'Gouttière', type: 'range', min: 0, max: 0.04, pas: 0.001, defaut: 0.008 },
-      { cle: 'lissage', label: 'Coins arrondis', type: 'toggle', defaut: true }
+      { cle: 'gouttiere', groupe: 'Cellules', label: 'Gouttière', type: 'range', min: 0, max: 0.04, pas: 0.001, defaut: 0.008 },
+      { cle: 'lissage', groupe: 'Cellules', label: 'Coins arrondis', type: 'toggle', defaut: true }
     ],
 
     render: function (S, w, h, P, rng, pal) {

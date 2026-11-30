@@ -61,7 +61,7 @@
     var memo = DL.lire('dl:banniere-intensite', null);
     if (typeof memo === 'number' && memo >= 0 && memo <= 100) appliquer(memo);
     // Sans choix mémorisé, on n'écrit rien : chaque thème garde sa propre valeur par défaut.
-    else afficher(Math.round(parseFloat(getComputedStyle(tete).getPropertyValue('--banniere-intensite')) * 100) || 28);
+    else afficher(Math.round(parseFloat(getComputedStyle(tete).getPropertyValue('--banniere-intensite')) * 100) || 55);
     curseur.addEventListener('input', function () {
       var v = Math.round(Number(curseur.value));
       appliquer(v);
@@ -71,7 +71,7 @@
     // (Écouteur ajouté après celui du thème : il s'exécute une fois le thème changé.)
     $('bouton-theme').addEventListener('click', function () {
       if (tete.style.getPropertyValue('--banniere-intensite')) return;
-      afficher(Math.round(parseFloat(getComputedStyle(tete).getPropertyValue('--banniere-intensite')) * 100) || 28);
+      afficher(Math.round(parseFloat(getComputedStyle(tete).getPropertyValue('--banniere-intensite')) * 100) || 55);
     });
     curseur.closest('.banniere-reglage').hidden = false;
   })();
@@ -112,6 +112,7 @@
   function construireAccueil() {
     if (accueilConstruit) return;
     accueilConstruit = true;
+    if (DL.mouvements.titre) DL.mouvements.titre($('titre-accueil'));
 
     // Boutons de famille (seulement celles qui ont au moins un outil).
     var zone = $('filtre-familles');
@@ -190,7 +191,12 @@
   }
 
   function appliquerAffichage(mode) {
-    $('grille-outils').setAttribute('data-affichage', mode);
+    var grille = $('grille-outils');
+    var avant = grille.getAttribute('data-affichage');
+    var changer = function () { grille.setAttribute('data-affichage', mode); };
+    // Les vignettes volent vers la nouvelle disposition (mouvements.js) ; au premier affichage, rien.
+    if (avant && avant !== mode && DL.mouvements.reorganiser) DL.mouvements.reorganiser(grille, changer);
+    else changer();
     document.querySelector('.entete-tableau').classList.toggle('visible', mode === 'tableau');
     $('filtre-affichage').querySelectorAll('button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-affichage') === mode));
@@ -215,7 +221,7 @@
       fileVignettes = fileVignettes.then(function () {
         var e = DL.etatParDefaut(outil);
         return DL.rendre(outil, e, TAILLE_VIGNETTE, TAILLE_VIGNETTE, {
-          vers: function (c) { canvas.getContext('2d').drawImage(c, 0, 0, TAILLE_VIGNETTE, TAILLE_VIGNETTE); }
+          vers: function (c) { canvas.getContext('2d').drawImage(c, 0, 0, TAILLE_VIGNETTE, TAILLE_VIGNETTE); canvas._pret = true; }
         });
       }).catch(function (err) {
         console.error('Vignette ' + outil.id, err);
@@ -224,6 +230,42 @@
     };
     if (observateur) observateur.observe(canvas); else canvas._rendre();
   }
+
+  /* Visuel du jour : le fond de la bannière est un vrai rendu d'un outil, pas un décor.
+     Un outil et une seed par jour (date locale), tirés d'une courte liste d'outils qui font de
+     bons fonds larges et laissent le titre lisible. Le rendu reste déterministe : seule la seed
+     vient de la date. La légende ouvre l'atelier sur exactement cette image (même seed, même format). */
+  var VISUELS_DU_JOUR = ['aura', 'filament', 'terrain', 'warp', 'shibori', 'strate'];
+  (function visuelDuJour() {
+    var canvas = $('banniere-visuel'), legende = $('visuel-legende');
+    if (!canvas || !legende) return;
+    var dispo = VISUELS_DU_JOUR.map(function (id) { return DL.outils.find(function (o) { return o.id === id; }); }).filter(Boolean);
+    if (!dispo.length) return;
+    var d = new Date();
+    var jour = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    var outil = dispo[jour % dispo.length];
+    var e = DL.etatParDefaut(outil);
+    e.seed = 'jour' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    e.format = { w: canvas.width, h: canvas.height };
+    fileVignettes = fileVignettes.then(function () {
+      return DL.rendre(outil, e, canvas.width, canvas.height, {
+        vers: function (c) { canvas.getContext('2d').drawImage(c, 0, 0, canvas.width, canvas.height); }
+      });
+    }).then(function () {
+      canvas.classList.add('pret');
+      legende.href = '#/' + outil.id + '?' + DL.etatVersQuery(e, outil);
+      legende.textContent = '';
+      legende.appendChild(document.createTextNode('Fond du jour : '));
+      legende.appendChild(DL.el('strong', { texte: outil.numero + ' ' + outil.nom }));
+      legende.appendChild(document.createTextNode(', seed '));
+      var seedJour = DL.el('span', { classe: 'visuel-seed', texte: e.seed });
+      legende.appendChild(seedJour);
+      legende.appendChild(document.createTextNode('. L’ouvrir dans l’atelier'));
+      legende.insertAdjacentHTML('beforeend', DL.icone('arrow--right'));
+      legende.hidden = false;
+      if (DL.mouvements.dechiffrer) DL.mouvements.dechiffrer(seedJour, e.seed, 1.1);
+    }).catch(function (err) { console.error('Visuel du jour', err); });
+  })();
 
   // Filtre : famille + texte. Pertinence : nom qui commence par la requête > nom qui la contient
   // > description, famille ou bibliothèque qui la contient.
@@ -244,12 +286,14 @@
       return s ? { o: o, s: s, i: i } : null;
     }).filter(Boolean).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
 
+    var etatFlip = DL.mouvements.capturer ? DL.mouvements.capturer(grille.children) : null;
     var visibles = {};
     scores.forEach(function (x) { visibles[x.o.id] = true; });
     Array.prototype.forEach.call(grille.children, function (li) { li.hidden = !visibles[li.getAttribute('data-id')]; });
     // Réordonne selon la pertinence (ordre d'origine si pas de requête).
     scores.forEach(function (x) { grille.appendChild(grille.querySelector('[data-id="' + x.o.id + '"]')); });
     $('grille-vide').hidden = scores.length > 0;
+    if (etatFlip) DL.mouvements.rejouer(etatFlip);
   }
 
   /* ---------- Autocomplétion du filtre ----------
@@ -361,10 +405,14 @@
       $('outil-num').textContent = outil.numero || '';
       $('outil-nom').textContent = outil.nom;
       $('outil-desc').textContent = outil.description;
+      $('outil-desc').title = outil.description; // la barre coupe les descriptions longues
+      // Barre d'options : ce qui compte pour qui exporte (vectoriel ou non, fichiers possibles).
+      // Les techniques (p5.js, WebGL…) passent en fin de barre d'état, pour les curieux.
+      $('outil-libs').textContent = outil.vectoriel ? 'Vectoriel · PNG, JPEG, SVG' : 'Image · PNG, JPEG';
       var libs = outil.libs.slice();
       if (outil.moteur === 'webgl' && !DL.webglDisponible()) libs.push('WebGL indisponible : rendu de repli 2D');
-      $('outil-libs').textContent = libs.join(' · ');
-      document.title = outil.nom + ' · Lab Design';
+      V.techniques = libs.join(' · ');
+      document.title = outil.nom + ' · DesignLab';
       if (DL.preparerDessin) DL.preparerDessin(outil); // avant les contrôles : la boîte de pinceaux s'y inscrit
       V.controles = DL.construireControles($('ctl-params'), outil, etat, surParam);
       $('c-transparent').disabled = !outil.fondTransparent;
@@ -450,6 +498,7 @@
   // au plus un rendu par image, et jamais deux rendus en parallèle.
   var rafEnAttente = false;
   function demanderRendu() {
+    if (V.retenu) { V.renduDiffere = true; return; }
     if (rafEnAttente) return;
     rafEnAttente = true;
     // Repli setTimeout : requestAnimationFrame est suspendu dans un onglet masqué.
@@ -473,6 +522,11 @@
           vers: function (c) {
             if (jeton !== V.jeton) return;
             var cv = $('apercu');
+            if (V.tirage) {
+              V.tirage = false;
+              if (DL.mouvements.tirage && DL.mouvements.tirage(cv)) { V.fondu = false; V.reveler = false; }
+            }
+            if (V.fondu) { V.fondu = false; V.reveler = false; fonduDepuis(cv); }
             if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
             var ctx = cv.getContext('2d');
             ctx.clearRect(0, 0, pw, ph);
@@ -491,12 +545,13 @@
           cadre.classList.add('revele');
         }
         $('apercu').setAttribute('aria-label', V.outil.nom + ', seed ' + e.seed + ', format ' + e.format.w + ' × ' + e.format.h);
-        $('scene-etat').textContent = 'Aperçu ' + pw + ' × ' + ph + ' · ' + Math.round(performance.now() - t0) + ' ms · export ' + e.format.w + ' × ' + e.format.h + (V.zones.length ? ' · clique une coupure pour modifier son texte' : '') + (V.outil.dessin ? " · dessine sur l'image" : '');
+        $('scene-etat').textContent = 'Aperçu ' + pw + ' × ' + ph + ' · ' + Math.round(performance.now() - t0) + ' ms · export ' + e.format.w + ' × ' + e.format.h + (V.zones.length ? ' · clique une coupure pour modifier son texte' : '') + (V.outil.dessin ? " · dessine sur l'image" : '') + (V.techniques ? ' · ' + V.techniques : '');
       } while (V.sale);
       if (V.aEngager) { V.aEngager = false; engager(); }
     } catch (err) {
       console.error(err);
-      $('scene-etat').textContent = 'Erreur de rendu : ' + err.message;
+      // Message lisible avec une action ; le détail technique reste dans la console.
+      $('scene-etat').textContent = "L'image n'a pas pu être calculée avec ces réglages. Régénère (Espace) ou reviens en arrière (Z).";
     } finally {
       V.rendu = false;
     }
@@ -691,21 +746,36 @@
   }
 
   /* ---------- Actions ---------- */
+  // Animations des tirages (mouvements.js) : la mosaïque part au prochain rendu de l'aperçu,
+  // la seed se déchiffre, les nuances qui changent roulent. Sans GSAP : rien, comme avant.
+  function animerSeed() { if (DL.mouvements.dechiffrer) DL.mouvements.dechiffrer($('seed'), V.etat.seed); }
+  function animerPalette(avant, mode) {
+    var f = DL.mouvements[mode];
+    if (f) f($('nuancier'), avant, V.etat.couleurs, V.verrous);
+  }
   function regenerer() {
     V.etat.seed = DL.nouvelleSeed();
     $('seed').value = V.etat.seed;
+    V.tirage = true;
+    animerSeed();
     etatChange(true);
   }
   function paletteHasard() {
+    var avant = V.etat.couleurs.slice();
     V.etat.couleurs = DL.paletteAuHasard(V.outil.nbCouleurs, V.etat.couleurs, V.verrous);
     construireNuancier();
+    animerPalette(avant, 'rouler');
     etatChange(true);
   }
   function toutHasard() {
+    var avant = V.etat.couleurs.slice();
     V.etat.params = DL.paramsAuHasard(V.outil, V.etat.params);
     V.etat.couleurs = DL.paletteAuHasard(V.outil.nbCouleurs, V.etat.couleurs, V.verrous);
     V.etat.seed = DL.nouvelleSeed();
     synchroniserUI();
+    V.tirage = true;
+    animerSeed();
+    animerPalette(avant, 'rouler');
     etatChange(true);
   }
   function precedent() {
@@ -731,8 +801,10 @@
     if (action) b.addEventListener('click', action);
   });
   $('b-inverser').addEventListener('click', function () {
+    var avant = V.etat.couleurs.slice();
     V.etat.couleurs = DL.inverserPalette(V.etat.couleurs);
     construireNuancier();
+    animerPalette(avant, 'retourner');
     etatChange(true);
   });
   $('c-transparent').addEventListener('change', function () {
@@ -776,7 +848,8 @@
   function construireNuancier() {
     var zone = $('nuancier'), o = V.outil;
     zone.textContent = '';
-    zone.style.gridTemplateColumns = 'repeat(' + Math.max(3, o.nbCouleurs) + ', minmax(0, 1fr))';
+    // Pas de colonnes calculées ici : le CSS (.nuancier) fixe six colonnes, le maximum de couleurs,
+    // pour qu'une nuance ait la même taille dans tous les outils.
     V.etat.couleurs.forEach(function (c, i) {
       var role = i === 0 ? 'Fond' : 'Encre ' + i;
       var input = DL.el('input', { type: 'color', value: c.toLowerCase(), 'aria-label': role + ', ' + c });
@@ -815,7 +888,12 @@
   /* ---------- Format ---------- */
   (function () {
     var s = $('s-format');
-    DL.formats.forEach(function (f) { s.appendChild(DL.el('option', { value: f.id, texte: f.label })); });
+    // Un groupe de liste par usage (Carré, Réseaux, Impression, Écran), dans l'ordre de DL.formats.
+    var groupes = {};
+    DL.formats.forEach(function (f) {
+      if (!groupes[f.groupe]) { groupes[f.groupe] = DL.el('optgroup', { label: f.groupe }); s.appendChild(groupes[f.groupe]); }
+      groupes[f.groupe].appendChild(DL.el('option', { value: f.id, texte: f.label }));
+    });
     s.appendChild(DL.el('option', { value: 'perso', texte: 'Personnalisé…' }));
   })();
 
@@ -917,8 +995,106 @@
     });
   })();
 
+  /* ---------- Morphing vignette ↔ atelier (View Transitions) ----------
+     Un clic sur une vignette : l'image grandit et se pose exactement sur le plan de travail
+     pendant que l'atelier s'assemble autour ; au retour, l'aperçu redevient sa vignette.
+     Même document (routage par hash) : document.startViewTransition, sans fetch ni module,
+     compatible file://. Sans l'API (Firefox ancien) ou sous mouvement réduit : changement
+     de vue instantané, comme avant. La vignette cliquée est posée dans l'aperçu le temps du
+     vol, puis la composition neuve de l'outil (lancement vivant, nouvelle seed) arrive en fondu. */
+  var NOM_VOL = 'dl-visuel';
+  var sourceVol = null;       // canvas de la vignette cliquée
+  var defilementAccueil = 0;  // position de l'accueil, rendue au retour
+  document.addEventListener('click', function (ev) {
+    var carte = ev.target.closest && ev.target.closest('a.carte');
+    if (!carte || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) { sourceVol = null; return; }
+    var cv = carte.querySelector('canvas');
+    sourceVol = cv && cv._pret ? cv : null;
+  }, true);
+
+  // Volontairement actif même sous prefers-reduced-motion, comme le fond de la bannière :
+  // le mouvement fait partie du site. Seule condition : que le navigateur ait l'API.
+  function morphingPossible() {
+    return typeof document.startViewTransition === 'function';
+  }
+
+  // Pose la vignette dans l'aperçu, recadrée comme le format (« cover »), à la taille de rendu.
+  function poserVignette(src) {
+    var cv = $('apercu'), pw = V.taille.pw, ph = V.taille.ph;
+    if (!pw || !ph) return;
+    cv.width = pw; cv.height = ph;
+    var k = Math.max(pw / src.width, ph / src.height);
+    var w = src.width * k, h = src.height * k;
+    cv.getContext('2d').drawImage(src, (pw - w) / 2, (ph - h) / 2, w, h);
+  }
+
+  // Copie l'image affichée dans un calque posé dessus, qui s'efface pendant que le vrai rendu
+  // se dessine dessous : un fondu enchaîné, jamais un instant de vide.
+  function fonduDepuis(cv) {
+    if (!cv.width || !cv.height || !cv.animate) return;
+    var calque = document.createElement('canvas');
+    calque.width = cv.width; calque.height = cv.height;
+    calque.getContext('2d').drawImage(cv, 0, 0);
+    calque.className = 'apercu-fondu';
+    calque.setAttribute('aria-hidden', 'true');
+    calque.style.width = cv.style.width; calque.style.height = cv.style.height;
+    cv.parentNode.appendChild(calque);
+    calque.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' })
+      .finished.then(function () { calque.remove(); }, function () { calque.remove(); });
+  }
+
+  function nommer(el, nom) { if (el) el.style.viewTransitionName = nom || ''; }
+
   /* ---------- Routeur ---------- */
   function router() {
+    var h = location.hash.replace(/^#\/?/, '');
+    var id = h.split('?')[0];
+    var versOutil = !!(id && DL.parId[id]);
+    var depuisAccueil = !$('vue-accueil').hidden;
+    var depuisOutil = !$('vue-outil').hidden && V.outil;
+    var src = sourceVol;
+    sourceVol = null;
+
+    // Accueil → atelier, depuis une vignette dessinée.
+    if (versOutil && depuisAccueil && src && morphingPossible()) {
+      defilementAccueil = window.scrollY;
+      nommer(src, NOM_VOL);
+      V.retenu = true;
+      var t = document.startViewTransition(function () {
+        nommer(src, '');
+        changerVue();
+        poserVignette(src);
+        V.fondu = true;
+        nommer($('scene-cadre'), NOM_VOL);
+      });
+      t.finished.finally(function () {
+        nommer($('scene-cadre'), '');
+        V.retenu = false;
+        if (V.renduDiffere) { V.renduDiffere = false; demanderRendu(); }
+      });
+      return;
+    }
+    // Atelier → accueil : l'aperçu redevient la vignette de son outil.
+    if (!versOutil && depuisOutil && morphingPossible()) {
+      var li = document.querySelector('#grille-outils li[data-id="' + V.outil.id + '"] canvas');
+      nommer($('scene-cadre'), NOM_VOL);
+      var retour = document.startViewTransition(function () {
+        nommer($('scene-cadre'), '');
+        changerVue();
+        window.scrollTo(0, defilementAccueil);
+        var cible = li && li.offsetParent ? li : null;
+        nommer(cible, NOM_VOL);
+        retour.cible = cible;
+      });
+      retour.finished.finally(function () { nommer(retour.cible, ''); });
+      return;
+    }
+    if (versOutil && depuisAccueil) defilementAccueil = window.scrollY;
+    changerVue();
+    if (!versOutil && depuisOutil) window.scrollTo(0, defilementAccueil);
+  }
+
+  function changerVue() {
     var h = location.hash.replace(/^#\/?/, '');
     var i = h.indexOf('?');
     var id = i >= 0 ? h.slice(0, i) : h;
@@ -942,7 +1118,7 @@
       if (id) history.replaceState(null, '', '#/');
       V.jeton++;
       V.outil = null;
-      document.title = 'Lab Design · ' + DL.outils.length + ' générateurs visuels, par gappy';
+      document.title = 'DesignLab · ' + DL.outils.length + ' générateurs visuels, par gappy';
       $('vue-outil').hidden = true;
       $('vue-accueil').hidden = false;
       construireAccueil();

@@ -60,7 +60,7 @@
     numero: '06',
     nom: 'Riso',
     famille: 'impression',
-    description: 'Collage de papier déchiré : aplats superposés, repérage décalé et grain d’encre façon risographie.',
+    description: "Des papiers déchirés superposés, imprimés en riso : aplats francs, repérage qui glisse, encre qui grène.",
     libs: ['p5.js', 'd3-delaunay'],
     moteur: 'p5',
     fondTransparent: true,

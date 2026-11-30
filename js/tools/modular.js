@@ -30,7 +30,7 @@
     numero: '21',
     nom: 'Modular',
     famille: 'vecteur',
-    description: 'Affiches en grille modulaire : modules de 1 à n cellules, disques, quarts et bandes, export SVG.',
+    description: "Des affiches bâties sur une grille, avec des modules pleins, des disques, des quarts de cercle et des bandes.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

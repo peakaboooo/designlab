@@ -188,7 +188,7 @@
     numero: '37',
     nom: 'Kiosk',
     famille: 'impression',
-    description: "Mur d'affiches collées : typographie, affiches répétées, papier déchiré et usé.",
+    description: "Un mur où les affiches se recouvrent, se déchirent et s'usent au fil des collages.",
     libs: ['Canvas 2D', 'polices locales', 'chroma.js'],
     moteur: 'canvas2d',
     polices: true,

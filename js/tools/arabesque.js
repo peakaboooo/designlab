@@ -232,7 +232,7 @@
     numero: '11',
     nom: 'Arabesque',
     famille: 'motif',
-    description: 'Mosaïques géométriques type zellige : étoiles, rosaces et entrelacs, en simple, miroir ou kaléidoscope.',
+    description: "Étoiles, rosaces et entrelacs de zellige, posés seuls, en miroir ou en kaléidoscope.",
     libs: ['Canvas 2D', 'méthode de Hankin'],
     moteur: 'canvas2d',
     fondTransparent: true,

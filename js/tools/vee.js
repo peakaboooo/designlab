@@ -30,7 +30,7 @@
     numero: '33',
     nom: 'Vee',
     famille: 'motif',
-    description: 'Chevrons emboîtés en miroir : losanges, sabliers et flèches façon années 70, export SVG.',
+    description: "Des chevrons emboîtés en miroir qui dessinent losanges, sabliers et flèches, très années 70.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

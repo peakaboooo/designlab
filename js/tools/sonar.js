@@ -191,27 +191,27 @@
     numero: '25',
     nom: 'Sonar',
     famille: 'impression',
-    description: 'Masses terrestres tramées : carte imaginaire ou vraie carte (monde, continents) gravée en lignes, anneaux sonar ou points.',
+    description: "Des continents gravés en lignes, en anneaux de sonar ou en points, sur une carte inventée ou la vraie.",
     libs: ['Canvas 2D', 'Natural Earth'],
     moteur: 'canvas2d',
     fondTransparent: true,
     nbCouleurs: 4,
     palette: ['#0F1A2B', '#E8E2D0', '#3C6E8F', '#FF5A36'],
     params: [
-      { cle: 'carte', label: 'Carte', type: 'select', defaut: 'aleatoire', options: [{ valeur: 'aleatoire', label: 'Aléatoire (seed)' }]
+      { cle: 'carte', groupe: 'Carte', label: 'Carte', type: 'select', defaut: 'aleatoire', options: [{ valeur: 'aleatoire', label: 'Aléatoire (seed)' }]
         .concat(Object.keys(CARTES).map(function (k) { return { valeur: k, label: CARTES[k].nom }; })) },
-      { cle: 'zoom', label: 'Taille de la carte (cartes réelles)', type: 'range', min: 0.5, max: 4, pas: 0.05, defaut: 1 },
-      { cle: 'decalX', label: 'Décalage horizontal (ouest ↔ est)', type: 'range', min: -1, max: 1, pas: 0.01, defaut: 0 },
-      { cle: 'decalY', label: 'Décalage vertical (nord ↔ sud)', type: 'range', min: -1, max: 1, pas: 0.01, defaut: 0 },
-      { cle: 'mode', label: 'Trame', type: 'select', defaut: 'lignes', options: [
+      { cle: 'zoom', groupe: 'Carte', label: 'Taille de la carte (cartes réelles)', type: 'range', min: 0.5, max: 4, pas: 0.05, defaut: 1 },
+      { cle: 'decalX', groupe: 'Carte', label: 'Décalage horizontal (ouest ↔ est)', type: 'range', min: -1, max: 1, pas: 0.01, defaut: 0 },
+      { cle: 'decalY', groupe: 'Carte', label: 'Décalage vertical (nord ↔ sud)', type: 'range', min: -1, max: 1, pas: 0.01, defaut: 0 },
+      { cle: 'mode', groupe: 'Trame', label: 'Trame', type: 'select', defaut: 'lignes', options: [
         { valeur: 'lignes', label: 'Lignes' }, { valeur: 'anneaux', label: 'Anneaux sonar' }, { valeur: 'points', label: 'Points' }] },
-      { cle: 'lignes', label: 'Densité de trame', type: 'range', min: 20, max: 200, pas: 1, defaut: 80 },
-      { cle: 'echelle', label: 'Échelle (continents, relief)', type: 'range', min: 0.5, max: 5, pas: 0.05, defaut: 1.6 },
-      { cle: 'niveau', label: 'Niveau de la mer', type: 'range', min: -0.5, max: 0.5, pas: 0.01, defaut: 0.05 },
-      { cle: 'contraste', label: 'Épaisseur sur la terre', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.75 },
-      { cle: 'relief', label: 'Relief', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0 },
-      { cle: 'mer', label: 'Tracer la mer', type: 'toggle', defaut: true },
-      { cle: 'cotes', label: 'Côtes en couleur', type: 'toggle', defaut: true }
+      { cle: 'lignes', groupe: 'Trame', label: 'Densité de trame', type: 'range', min: 20, max: 200, pas: 1, defaut: 80 },
+      { cle: 'echelle', groupe: 'Terre et mer', label: 'Échelle (continents, relief)', type: 'range', min: 0.5, max: 5, pas: 0.05, defaut: 1.6 },
+      { cle: 'niveau', groupe: 'Terre et mer', label: 'Niveau de la mer', type: 'range', min: -0.5, max: 0.5, pas: 0.01, defaut: 0.05 },
+      { cle: 'contraste', groupe: 'Terre et mer', label: 'Épaisseur sur la terre', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.75 },
+      { cle: 'relief', groupe: 'Terre et mer', label: 'Relief', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0 },
+      { cle: 'mer', groupe: 'Terre et mer', label: 'Tracer la mer', type: 'toggle', defaut: true },
+      { cle: 'cotes', groupe: 'Terre et mer', label: 'Côtes en couleur', type: 'toggle', defaut: true }
     ],
 
     render: function (ctx, w, h, P, rng, pal) {

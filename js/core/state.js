@@ -6,16 +6,20 @@
   'use strict';
   var DL = window.DL;
 
-  // Formats proposés. Le format fait partie de l'état : il change la composition (cadrage).
+  // Formats proposés, rangés par usage (groupes de la liste). Le format fait partie de l'état :
+  // il change la composition (cadrage). L'URL garde w × h, pas l'id : en ajouter ne casse aucun lien.
   DL.formats = [
-    { id: '1000', label: '1000 × 1000', w: 1000, h: 1000 },
-    { id: '2000', label: '2000 × 2000', w: 2000, h: 2000 },
-    { id: '3000', label: '3000 × 3000', w: 3000, h: 3000 },
-    { id: '4000', label: '4000 × 4000', w: 4000, h: 4000 },
-    { id: 'a4', label: 'A4 portrait · 2480 × 3508', w: 2480, h: 3508 },
-    { id: '169', label: '16:9 · 3840 × 2160', w: 3840, h: 2160 },
-    { id: '45', label: '4:5 · 2400 × 3000', w: 2400, h: 3000 },
-    { id: '916', label: '9:16 · 2160 × 3840', w: 2160, h: 3840 }
+    { id: '1000', groupe: 'Carré', label: '1000 × 1000', w: 1000, h: 1000 },
+    { id: '2000', groupe: 'Carré', label: '2000 × 2000', w: 2000, h: 2000 },
+    { id: '3000', groupe: 'Carré', label: '3000 × 3000', w: 3000, h: 3000 },
+    { id: '4000', groupe: 'Carré', label: '4000 × 4000', w: 4000, h: 4000 },
+    { id: 'post', groupe: 'Réseaux', label: 'Post carré · 1080 × 1080', w: 1080, h: 1080 },
+    { id: 'portrait', groupe: 'Réseaux', label: 'Post portrait 4:5 · 1080 × 1350', w: 1080, h: 1350 },
+    { id: 'story', groupe: 'Réseaux', label: 'Story 9:16 · 1080 × 1920', w: 1080, h: 1920 },
+    { id: 'a4', groupe: 'Impression', label: 'A4 portrait · 2480 × 3508', w: 2480, h: 3508 },
+    { id: '45', groupe: 'Impression', label: 'Affiche 4:5 · 2400 × 3000', w: 2400, h: 3000 },
+    { id: '169', groupe: 'Écran', label: 'Paysage 16:9 · 3840 × 2160', w: 3840, h: 2160 },
+    { id: '916', groupe: 'Écran', label: 'Vertical 9:16 · 2160 × 3840', w: 2160, h: 3840 }
   ];
   DL.TAILLE_MAX = 8000;      // plafond de sécurité par côté
   DL.PIXELS_ALERTE = 16.7e6; // au-delà : avertissement mémoire (limite de canvas sur Safari/iOS)

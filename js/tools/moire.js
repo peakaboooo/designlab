@@ -12,7 +12,7 @@
     numero: '13',
     nom: 'Moiré',
     famille: 'motif',
-    description: 'Interférences de trames superposées : cercles, lignes, rayons ou spirales légèrement décalés, export SVG.',
+    description: "Deux trames presque identiques posées l'une sur l'autre, et le moiré qui naît entre elles.",
     libs: ['Paper.js'],
     moteur: 'paper',
     vectoriel: true,

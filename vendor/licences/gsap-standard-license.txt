@@ -1,0 +1,16 @@
+GSAP 3.15.1 (GreenSock, propriété de Webflow)
+Fichiers : vendor/gsap/*.min.js, copiés tels quels depuis le paquet npm gsap@3.15.1 (dossier dist/).
+
+Licence : « Standard 'No Charge' GSAP License », texte complet et à jour :
+https://gsap.com/standard-license
+
+Ce n'est pas une licence libre (pas MIT ni GPL). Points retenus (licence en vigueur au 30 mai 2025) :
+- usage gratuit, y compris commercial, sur tout site, application web ou interface numérique ;
+- interdit sans accord écrit : un outil qui permet de construire des animations visuelles sans
+  code et qui concurrence les outils d'animation visuelle de Webflow (DesignLab génère des images
+  fixes ; GSAP n'y sert qu'à animer sa propre interface, ce n'est pas un usage interdit) ;
+- interdit : retirer ou modifier les mentions de propriété (l'en-tête des fichiers .min.js est gardé) ;
+- aucune attribution n'est exigée ;
+- Webflow peut modifier ou révoquer la licence : la relire avant toute mise à jour de GSAP.
+
+Copyright (c) 2008-2026, GreenSock. All rights reserved.

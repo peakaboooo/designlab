@@ -69,21 +69,21 @@
     numero: '04',
     nom: 'Aura',
     famille: 'degrade',
-    description: 'Dégradés doux et vibrants : taches de couleur fondues, volutes et grain photographique.',
+    description: "Des taches de couleur qui fondent les unes dans les autres, avec le grain d'un tirage photo.",
     libs: ['WebGL', 'GLSL'],
     moteur: 'webgl',
     fondTransparent: false,
     nbCouleurs: 5,
     palette: ['#F4E9D8', '#FF4D00', '#FFB000', '#E6007E', '#00875A'],
     params: [
-      { cle: 'taches', label: 'Taches', type: 'range', min: 2, max: 6, pas: 1, defaut: 5 },
-      { cle: 'taille', label: 'Taille des taches', type: 'range', min: 0.1, max: 1, pas: 0.01, defaut: 0.3 },
-      { cle: 'douceur', label: 'Douceur', type: 'range', min: 0.3, max: 2.5, pas: 0.05, defaut: 0.85 },
-      { cle: 'deformation', label: 'Déformation', type: 'range', min: 0, max: 3, pas: 0.05, defaut: 1.2 },
-      { cle: 'echelle', label: 'Échelle des volutes', type: 'range', min: 0.5, max: 6, pas: 0.1, defaut: 1.8 },
-      { cle: 'grain', label: 'Grain', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.35 },
-      { cle: 'vibrance', label: 'Vibrance', type: 'range', min: 0.3, max: 2, pas: 0.05, defaut: 1.25 },
-      { cle: 'contraste', label: 'Contraste', type: 'range', min: 0.6, max: 1.8, pas: 0.05, defaut: 1 }
+      { cle: 'taches', groupe: 'Taches', label: 'Taches', type: 'range', min: 2, max: 6, pas: 1, defaut: 5 },
+      { cle: 'taille', groupe: 'Taches', label: 'Taille des taches', type: 'range', min: 0.1, max: 1, pas: 0.01, defaut: 0.3 },
+      { cle: 'douceur', groupe: 'Taches', label: 'Douceur', type: 'range', min: 0.3, max: 2.5, pas: 0.05, defaut: 0.85 },
+      { cle: 'deformation', groupe: 'Volutes', label: 'Déformation', type: 'range', min: 0, max: 3, pas: 0.05, defaut: 1.2 },
+      { cle: 'echelle', groupe: 'Volutes', label: 'Échelle des volutes', type: 'range', min: 0.5, max: 6, pas: 0.1, defaut: 1.8 },
+      { cle: 'grain', groupe: 'Finition', label: 'Grain', type: 'range', min: 0, max: 1, pas: 0.01, defaut: 0.35 },
+      { cle: 'vibrance', groupe: 'Finition', label: 'Vibrance', type: 'range', min: 0.3, max: 2, pas: 0.05, defaut: 1.25 },
+      { cle: 'contraste', groupe: 'Finition', label: 'Contraste', type: 'range', min: 0.6, max: 1.8, pas: 0.05, defaut: 1 }
     ],
 
     render: function (g, w, h, P, rng, pal) {

@@ -42,7 +42,7 @@
     numero: '32',
     nom: 'Zig',
     famille: 'motif',
-    description: 'Zigzags arrondis empilés en bandes, du chevron sage au point de Hongrie, export SVG.',
+    description: "Des zigzags arrondis empilés en bandes, du chevron sage au point de Hongrie.",
     libs: ['Paper.js', 'chroma.js'],
     moteur: 'paper',
     vectoriel: true,
