@@ -1,0 +1,81 @@
+/* Pages statiques des outils (outils/*.html, générées par scripts/generer-pages.js).
+   Lisibles sans JavaScript, pour les moteurs de recherche et les agents IA.
+   Chargé après style.css : mêmes tokens, mêmes boutons, même bandeau. */
+
+.page-statique { min-height: 100vh; display: flex; flex-direction: column; }
+
+.page {
+  flex: 1;
+  width: min(100% - 2 * var(--gouttiere), 1040px);
+  margin: 0 auto;
+  padding: var(--e5) 0 var(--e6);
+  display: grid;
+  gap: var(--e5);
+}
+
+.page a:not(.bouton) { color: var(--accent-texte); text-underline-offset: 2px; }
+.page a:focus-visible, .page-pied a:focus-visible { outline: none; box-shadow: var(--anneau); border-radius: var(--rayon-xs); }
+
+.page-fil { font-size: var(--t-xs); color: var(--attenue); }
+.page-fil a:not(.bouton) { color: var(--attenue); }
+.page-fil [aria-current] { color: var(--encre); }
+
+.page-outil { display: grid; gap: var(--e5); }
+.page-tete { display: grid; gap: var(--e3); max-width: 72ch; }
+.page-tete h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 650; line-height: 1.05; letter-spacing: -0.01em; }
+.page-numero { font-size: var(--t-xs); color: var(--attenue); }
+.page-desc { font-size: var(--t-md); line-height: 1.55; }
+.page-meta { font-size: var(--t-xs); color: var(--attenue); }
+.page-ouvrir { min-height: 36px; padding: 0 var(--e4); font-size: var(--t-md); text-decoration: none; }
+
+.page-image { margin: 0; display: grid; gap: var(--e2); }
+.page-image img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--rayon-lg);
+  box-shadow: var(--ombre-flottante);
+}
+.page-image figcaption { font-size: var(--t-xs); color: var(--attenue); }
+
+.page-section { display: grid; gap: var(--e3); }
+.page-section h2 { font-size: var(--t-md); font-weight: 650; padding-bottom: var(--e2); border-bottom: 1px solid var(--ligne); }
+.page-section > p { font-size: var(--t-sm); line-height: 1.6; max-width: 80ch; }
+
+code { font-family: var(--police-mono); font-size: 0.95em; background: var(--surface-2); padding: 1px 4px; border-radius: var(--rayon-xs); }
+.page-url code { display: block; padding: var(--e2) var(--e3); overflow-wrap: anywhere; line-height: 1.5; }
+
+/* Tableau des réglages : défile seul sur petit écran plutôt que d'élargir la page. */
+.page-tableau { overflow-x: auto; border: 1px solid var(--ligne); border-radius: var(--rayon); background: var(--surface); }
+.page-tableau table { width: 100%; border-collapse: collapse; font-size: var(--t-xs); }
+.page-tableau th, .page-tableau td { text-align: left; vertical-align: top; padding: var(--e2) var(--e3); border-bottom: 1px solid var(--ligne); }
+.page-tableau thead th { color: var(--attenue); font-weight: 500; }
+.page-tableau tbody tr:last-child > * { border-bottom: 0; }
+.page-tableau tbody th { font-weight: 600; white-space: nowrap; }
+.page-groupe { display: block; font-weight: 400; color: var(--attenue); }
+
+.page-voisins { display: flex; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; font-size: var(--t-sm); }
+.page-voisins span { display: block; font-size: var(--t-2xs); color: var(--attenue); }
+.page-voisins a:last-child { text-align: right; }
+
+.page-grille { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.page-grille a {
+  display: grid; gap: var(--e1); height: 100%;
+  padding: var(--e2) var(--e2) var(--e3);
+  background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--rayon-lg);
+  color: var(--encre); text-decoration: none; font-size: var(--t-sm);
+  transition: background var(--duree);
+}
+.page-grille a:hover { background: var(--surface-2); }
+.page-grille img { display: block; width: 100%; height: auto; border-radius: var(--rayon-sm); margin-bottom: var(--e1); }
+.page-carte-desc { font-size: var(--t-xs); color: var(--attenue); line-height: 1.5; }
+
+.page-pied {
+  border-top: 1px solid var(--ligne); background: var(--surface);
+  padding: var(--e4) var(--gouttiere);
+  display: flex; justify-content: space-between; gap: var(--e3); flex-wrap: wrap;
+  font-size: var(--t-xs); color: var(--attenue);
+}
+.page-pied a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-grille a { transition: none; }
+}

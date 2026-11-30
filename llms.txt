@@ -1,0 +1,99 @@
+# DesignLab
+
+> 43 générateurs visuels procéduraux gratuits (fonds, motifs, textures, affiches) qui tournent entièrement dans le navigateur, sans compte ni serveur. Chaque image est déterminée par ses réglages, sa seed, sa palette et son format, tous écrits dans l'adresse : un lien redonne exactement la même image. Export PNG ou JPEG jusqu'à 8000 px, SVG pour les outils vectoriels. Site en français.
+
+- Application : https://peakaboooo.github.io/designlab/
+- Une page statique par outil (description, image, réglages) : https://peakaboooo.github.io/designlab/outils/
+- Code source (licence WTFPL) : https://github.com/peakaboooo/designlab
+
+## Construire un lien vers une image précise
+
+L'application est une seule page, les outils sont des routes après le `#` :
+
+`https://peakaboooo.github.io/designlab/#/<id>?s=<seed>&f=<largeur>x<hauteur>&p=<clé>:<valeur>,<clé>:<valeur>&c=<hex>-<hex>-...&t=1`
+
+- `s` : seed, texte libre sensible à la casse (encodé en URL). Même seed, même image.
+- `f` : format en pixels, 16 à 8000 par côté (ex. `1080x1350`).
+- `p` : réglages, paires `clé:valeur` séparées par des virgules ; valeurs encodées en URL, virgule écrite `%2C`, interrupteurs en 0 ou 1. Un réglage absent prend sa valeur par défaut.
+- `c` : couleurs en hexadécimal sans `#`, séparées par des tirets. La première est le fond, les suivantes les encres.
+- `t=1` : fond transparent (outils qui le permettent).
+- Sans paramètre (`https://peakaboooo.github.io/designlab/#/<id>`), l'outil s'ouvre sur une seed nouvelle à chaque visite.
+
+Les clés, plages et valeurs par défaut de chaque outil sont listées ci-dessous et sur sa page. Le rendu demande JavaScript (canvas, WebGL) : un agent sans navigateur peut construire et partager le lien, pas obtenir l'image.
+
+## Outils
+
+### Pixel
+
+- [01 Oddgrid](https://peakaboooo.github.io/designlab/outils/oddgrid.html) (`oddgrid`) : Une grille qui se recoupe en cellules de plus en plus petites, chacune remplie d'un motif pixel. Réglages : `colonnes` 2-24, `profondeur` 0-4, `division` 0-1, `resolution` 3-24, `densite` 0.1-1, `gouttiere` 0-0.4, `variete` 1-9, `fondCellule` 0|1.
+- [10 Fold](https://peakaboooo.github.io/designlab/outils/fold.html) (`fold`) : Un petit motif pixel tiré au hasard, replié en miroir ou en moulinet comme dans un kaléidoscope. Réglages : `pixels` 8-72, `symetrie` {2|4|8|rot4}, `repetitions` 1-5, `densite` 0.2-0.8, `lissage` 0-6, `couleurs` 1-4, `contour` 0|1.
+- [20 Static](https://peakaboooo.github.io/designlab/outils/static.html) (`static`) : Une image qui bugue pour de bon : tranches qui glissent, blocs corrompus, couleurs qui se séparent. Réglages : `base` {mire|degrade|formes}, `pixel` 1-30, `tranches` 0-60, `decalage` 0-1, `blocs` 0-40, `separation` 0-1, `tri` 0-1, `bruit` 0-1.
+- [31 Quilt](https://peakaboooo.github.io/designlab/outils/quilt.html) (`quilt`) : Un patchwork en pixels, avec ses blocs traditionnels (moulinet, rondins, étoile), ses tissus imprimés et ses coutures. Réglages : `motif` {melange|moulinet|rondins|etoile|neuf|oies|diamant}, `blocs` 1-10, `pixels` 8-32, `arrangement` {libre|identique|grange|sillons}, `tissus` {assortis|chutes}, `encadrement` 0-4, `imprimes` 0-1, `couture` 0|1.
+- [34 Prism](https://peakaboooo.github.io/designlab/outils/prism.html) (`prism`) : Des aurores boréales en gros pixels, tramées avec la palette comme sur un vieil écran. Réglages : `pixels` 32-256, `rideaux` 1-5, `ondulation` 0-1, `hauteur` 0.1-1, `rayons` 0-1, `etoiles` 0-1, `trame` {bayer4|bayer8|aucune}, `horizon` 0|1.
+- [35 Totem](https://peakaboooo.github.io/designlab/outils/totem.html) (`totem`) : Des créatures empilées en mâts, chaque étage symétrique, avec yeux, ailes et cornes. Réglages : `colonnes` 1-6, `resolution` 32-128, `modules` 2-8, `densite` 0.3-0.8, `lissage` 0-4, `yeux` 0-1, `miroir` {simple|quatre}, `contour` 0|1.
+
+### Champ
+
+- [02 Terrain](https://peakaboooo.github.io/designlab/outils/terrain.html) (`terrain`) : Des paliers découpés comme une maquette en carton, avec leurs ombres et leurs courbes de niveau. Réglages : `echelle` 0.5-8, `niveaux` 3-32, `octaves` 1-7, `deformation` 0-1.5, `contraste` 0.4-2.5, `ombre` 0-1, `angle` 0-360, `trait` 0-6.
+- [03 Filament](https://peakaboooo.github.io/designlab/outils/filament.html) (`filament`) : Des milliers de fils qui suivent le même courant invisible, jusqu'à dessiner sa forme. Réglages : `fils` 50-5000, `longueur` 10-600, `echelle` 0.3-6, `courbure` 0.3-6, `turbulence` 1-5, `epaisseur` 0.2-8, `opacite` 0.05-1, `couleur` {zones|hasard|direction}.
+- [12 Strate](https://peakaboooo.github.io/designlab/outils/strate.html) (`strate`) : La coupe d'une falaise : couches plissées, failles qui les décalent, surface usée par l'érosion. Réglages : `couches` 4-40, `plis` 0-1, `inclinaison` -30-30, `failles` 0-6, `rejet` 0-1, `relief` 0-1, `textures` 0-1, `contours` 0|1.
+
+### Dégradé
+
+- [04 Aura](https://peakaboooo.github.io/designlab/outils/aura.html) (`aura`) : Des taches de couleur qui fondent les unes dans les autres, avec le grain d'un tirage photo. Réglages : `taches` 2-6, `taille` 0.1-1, `douceur` 0.3-2.5, `deformation` 0-3, `echelle` 0.5-6, `grain` 0-1, `vibrance` 0.3-2, `contraste` 0.6-1.8.
+- [39 Pane](https://peakaboooo.github.io/designlab/outils/pane.html) (`pane`, vectoriel) : Un même dégradé vu à travers des vitres en grille, en bandes ou en arches qui le réfractent. Réglages : `disposition` {grille|libre|bandes|arches}, `panneaux` 2-48, `joint` 0-0.05, `angle` 0-355, `refraction` 0-1, `radial` 0-1, `arrondi` 0-1, `biseau` 0|1.
+
+### Motif
+
+- [05 Warp](https://peakaboooo.github.io/designlab/outils/warp.html) (`warp`) : Rayures, damiers et anneaux op-art, gonflés par des loupes et tordus jusqu'au vertige. Réglages : `motif` {rayures|damier|anneaux|ondes}, `frequence` 4-140, `deformation` 0-2, `lentilles` 0-5, `torsion` -1-1, `angle` 0-180.
+- [11 Arabesque](https://peakaboooo.github.io/designlab/outils/arabesque.html) (`arabesque`) : Étoiles, rosaces et entrelacs de zellige, posés seuls, en miroir ou en kaléidoscope. Réglages : `symetrie` {aucune|miroir|quadruple|k6|k8|k12}, `pavage` {octogones|hexagones|trihex|carres}, `echelle` 1.5-14, `ouverture` 30-75, `entrelacs` 0-1, `rosaces` 0-2, `desordre` 0-1, `patine` 0-1.
+- [13 Moiré](https://peakaboooo.github.io/designlab/outils/moire.html) (`moire`, vectoriel) : Deux trames presque identiques posées l'une sur l'autre, et le moiré qui naît entre elles. Réglages : `motif` {cercles|lignes|rayons|spirale}, `couches` 2-3, `densite` 16-200, `epaisseur` 0.1-0.9, `decalage` 0-1, `rotation` 0-12, `ondulation` 0-1, `surimpression` 0|1.
+- [19 Dahlia](https://peakaboooo.github.io/designlab/outils/dahlia.html) (`dahlia`) : Des fleurs qui éclatent en couronnes de pétales fins, plus claires du cœur vers la pointe. Réglages : `fleurs` 1-9, `petales` 20-400, `couronnes` 1-6, `longueur` 0.2-1, `courbure` 0-1, `finesse` 0.1-1, `dispersion` 0-1, `pointes` 0|1.
+- [22 Optic](https://peakaboooo.github.io/designlab/outils/optic.html) (`optic`) : Des rayures qui s'inversent, pivotent ou se resserrent dès qu'elles entrent dans une autre forme. Réglages : `periode` 4-90, `angle` 0-180, `encre` 0.1-0.9, `formes` {cercles|anneaux|carres|bandes|mixte}, `nombre` 1-24, `taille` 0.05-0.7, `mode` {inverse|pivote|serre}, `onde` 0-1.
+- [24 Tokens](https://peakaboooo.github.io/designlab/outils/tokens.html) (`tokens`, vectoriel) : Des jetons géométriques avec leur silhouette, leurs anneaux et leur symbole, en planche ou en vrac. Réglages : `colonnes` 1-10, `disposition` {planche|vrac}, `formes` {tout|ronds|anguleux}, `anneaux` 0-4, `variete` 0-1, `contour` 0|1, `ombre` 0-0.06.
+- [32 Zig](https://peakaboooo.github.io/designlab/outils/zig.html) (`zig`, vectoriel) : Des zigzags arrondis empilés en bandes, du chevron sage au point de Hongrie. Réglages : `bandes` 3-40, `dents` 1-20, `amplitude` 0.1-2, `arrondi` 0-1, `flamme` 0-1, `ecart` 0-0.8, `orientation` {horizontale|verticale|biais}, `couleurs` {cycle|degrade|hasard}.
+- [33 Vee](https://peakaboooo.github.io/designlab/outils/vee.html) (`vee`, vectoriel) : Des chevrons emboîtés en miroir qui dessinent losanges, sabliers et flèches, très années 70. Réglages : `tuiles` 1-6, `chevrons` 2-20, `ouverture` 15-70, `disposition` {losanges|sabliers|fleches|centre}, `sens` {vertical|horizontal}, `ecart` 0-0.8, `couleurs` {bandes|tuiles|decalees}, `arrondi` 0|1.
+- [43 Girih](https://peakaboooo.github.io/designlab/outils/girih.html) (`girih`, vectoriel) : Tu traces un trait, il se reflète en 3, 4, 6 ou 8 sens et se répète à l'infini. Réglages : `traits` dessin à la main, `sens` {3|4|6|8}, `depart` 0|1, `coeur` {aucun|fleur|etoile}, `graisse` 0.5-1.8, `rendu` {aplat|contour}, `repetition` {seul|grille|alterne}, `echelle` 1-8.
+
+### Impression
+
+- [06 Riso](https://peakaboooo.github.io/designlab/outils/riso.html) (`riso`) : Des papiers déchirés superposés, imprimés en riso : aplats francs, repérage qui glisse, encre qui grène. Réglages : `morceaux` 1-30, `couches` 1-4, `forme` {cellules|bandes|mixte}, `echelle` 0.5-1.8, `dechirure` 0-1, `reperage` 0-1, `grain` 0-1, `surimpression` 0|1.
+- [07 Benday](https://peakaboooo.github.io/designlab/outils/benday.html) (`benday`) : Des sources de chaleur traduites en points de trame, comme une photo de journal en fausses couleurs. Réglages : `trame` 15-220, `angle` 0-90, `sources` 1-14, `etalement` 0.08-1, `turbulence` 0-1, `contraste` 0.4-3, `mode` {couleur|quadri|mono}, `forme` {rond|carre|losange}.
+- [25 Sonar](https://peakaboooo.github.io/designlab/outils/sonar.html) (`sonar`) : Des continents gravés en lignes, en anneaux de sonar ou en points, sur une carte inventée ou la vraie. Réglages : `carte` {aleatoire|monde|europe|afrique|asie|amnord|amsud|oceanie|antarctique}, `zoom` 0.5-4, `decalX` -1-1, `decalY` -1-1, `mode` {lignes|anneaux|points}, `lignes` 20-200, `echelle` 0.5-5, `niveau` -0.5-0.5, `contraste` 0-1, `relief` 0-1, `mer` 0|1, `cotes` 0|1.
+- [29 Blot](https://peakaboooo.github.io/designlab/outils/blot.html) (`blot`) : Des taches d'encre pliées en miroir, façon Rorschach, avec éclaboussures et repérage décalé. Réglages : `symetrie` {verticale|horizontale|double}, `couches` 1-4, `etendue` 0.2-1.2, `detail` 1-8, `fluidite` 0-1, `eclaboussures` 0-80, `decalage` 0-1, `grain` 0-1.
+- [37 Kiosk](https://peakaboooo.github.io/designlab/outils/kiosk.html) (`kiosk`) : Un mur où les affiches se recouvrent, se déchirent et s'usent au fil des collages. Réglages : `texte` texte, `couches` 1-4, `echelle` 0.4-1.6, `repetition` 0-1, `dechirures` 0-1, `desordre` 0-1, `usure` 0-1.
+- [40 Stipple](https://peakaboooo.github.io/designlab/outils/stipple.html) (`stipple`) : Ta photo, ou un sujet généré, redessinée en milliers de points. L'image ne quitte pas ton appareil. Réglages : `image` image importée, `sujet` {buste|spheres|drape}, `points` 1000-30000, `regularite` 0-20, `contraste` 0.5-2.5, `taille` 0.3-1.6, `variation` 0-1, `encrage` {une|deux|negatif}.
+- [41 News](https://peakaboooo.github.io/designlab/outils/news.html) (`news`) : Des coupures de journaux collées les unes sur les autres, avec tes titres et ton texte, découpées ou déchirées. Réglages : `journal` texte, `coupures` 3-32, `remplir` 0|1, `decoupe` {ciseaux|dechire|melange}, `desordre` 0-1, `usure` 0-1, `scotch` 0|1, `articles` 1-12, `t1` texte, `p1` texte, `t2` texte, `p2` texte, `t3` texte, `p3` texte, `t4` texte, `p4` texte, `t5` texte, `p5` texte, `t6` texte, `p6` texte, `t7` texte, `p7` texte, `t8` texte, `p8` texte, `t9` texte, `p9` texte, `t10` texte, `p10` texte, `t11` texte, `p11` texte, `t12` texte, `p12` texte.
+
+### Typo
+
+- [08 Specimen](https://peakaboooo.github.io/designlab/outils/specimen.html) (`specimen`) : L'affiche qui présente une police : un glyphe géant, l'alphabet, les corps en cascade et la grille. Réglages : `police` {archivo|grotesk|mono|serif|dela}, `texte` texte, `mise` {geant|cascade|glyphes|mixte}, `casse` {capitales|minuscules|titre}, `heros` 0.3-1, `blocs` 0-1, `grille` 0|1.
+- [23 Cipher](https://peakaboooo.github.io/designlab/outils/cipher.html) (`cipher`, vectoriel) : Un alphabet qui n'existe pas, tiré de la seed et aligné comme une vraie écriture. Réglages : `colonnes` 2-30, `noeuds` {3x3|3x4|4x4|4x5}, `alphabet` 2-40, `longueur` 2-12, `courbes` 0-1, `epaisseur` 0.04-0.45, `terminaison` {carre|rond}, `accents` 0-1.
+- [28 Smear](https://peakaboooo.github.io/designlab/outils/smear.html) (`smear`) : Un mot tamponné tout au long d'un trajet : la traînée en bandes de couleur, l'empreinte nette par-dessus. Réglages : `texte` texte, `police` {archivo|dela|grotesk|serif|mono}, `trajectoire` {vague|spirale|boucle|chute}, `taille` 0.1-0.8, `longueur` 0.05-1, `empreintes` 10-600, `effilement` 0-0.95, `bandes` 1-30, `suivre` 0|1.
+- [30 Ransom](https://peakaboooo.github.io/designlab/outils/ransom.html) (`ransom`) : Ta phrase en lettre anonyme : chaque lettre a sa police, son papier et sa couleur. Réglages : `texte` texte, `casse` {melange|capitales|telle}, `papier` {droite|dechire|mixte}, `desordre` 0-1, `corps` 0-1, `scotch` 0-1, `ombre` 0|1.
+- [36 Atlas](https://peakaboooo.github.io/designlab/outils/atlas.html) (`atlas`) : Un pays imaginaire tracé en caractères, avec ses forêts, ses rivières, ses villes et sa légende. Réglages : `colonnes` 40-200, `forme` {ile|archipel|terre|cote}, `terres` 0.15-0.85, `relief` 0-1, `rivieres` 0-12, `villes` 0-12, `legende` 0|1, `couleur` 0|1.
+
+### Vecteur
+
+- [09 Vein](https://peakaboooo.github.io/designlab/outils/vein.html) (`vein`, vectoriel) : Du papier marbré découpé en cellules, chacune parcourue de veines qui ondulent. Réglages : `cellules` 1-80, `relaxation` 0-5, `bandes` 2-40, `ondulation` 0-1, `remous` 0-1, `variation` 0-1, `gouttiere` 0-0.04, `lissage` 0|1.
+- [18 Rise](https://peakaboooo.github.io/designlab/outils/rise.html) (`rise`, vectoriel) : Des soleils levants faits de bandes concentriques et de rayons. Réglages : `soleils` 1-6, `position` {bas|coins|libre}, `bandes` 2-24, `ecart` 0-0.6, `variation` 0-1, `rayons` 0-60, `proportion` 0-1.
+- [21 Modular](https://peakaboooo.github.io/designlab/outils/modular.html) (`modular`, vectoriel) : Des affiches bâties sur une grille, avec des modules pleins, des disques, des quarts de cercle et des bandes. Réglages : `colonnes` 2-12, `rangees` 2-16, `gouttiere` 0-0.5, `marge` 0-0.2, `portee` 1-6, `densite` 0.1-1, `formes` {tout|droites|courbes}, `grille` 0|1.
+- [26 Gloop](https://peakaboooo.github.io/designlab/outils/gloop.html) (`gloop`, vectoriel) : Des gouttes qui fusionnent et coulent, cernées de contours emboîtés. Réglages : `mode` {flaque|coulure|chaine}, `gouttes` 3-60, `taille` 0.02-0.25, `fusion` 0-1, `contours` 1-6, `couches` 1-3, `ombre` 0|1, `reflets` 0|1.
+- [27 Planche](https://peakaboooo.github.io/designlab/outils/planche.html) (`planche`, vectoriel) : Une planche d'autocollants avec leur marge de découpe. Dans le SVG, chacun est un groupe à part. Réglages : `nombre` 1-48, `disposition` {planche|vrac}, `formes` {tout|pointus|doux}, `taille` 0.3-1.4, `bordure` 0-0.2, `ombre` 0-0.05, `rotation` 0-1, `details` 0-1.
+- [38 Strand](https://peakaboooo.github.io/designlab/outils/strand.html) (`strand`, vectoriel) : Des tiges qui poussent, se divisent et finissent en bourgeons, perle après perle. Réglages : `tiges` 1-12, `profondeur` 2-9, `ecartement` 5-80, `courbure` 0-1, `perles` 0-1, `epaisseur` 0.3-2, `depart` {sol|centre|bords}, `bouts` {bourgeon|feuille|aucun}.
+
+### Textile
+
+- [15 Shibori](https://peakaboooo.github.io/designlab/outils/shibori.html) (`shibori`) : Un tissu plié, ligaturé puis trempé dans l'indigo. Les bords bavent, la trame se voit. Réglages : `technique` {itajime|kumo|arashi}, `reserve` {cercle|diagonale|carre}, `plis` 2-14, `forme` 0.1-0.9, `diffusion` 0-1, `intensite` 0.3-1, `fibres` 0-1, `angle` 0-90.
+- [16 Weave](https://peakaboooo.github.io/designlab/outils/weave.html) (`weave`) : Des rubans rayés qui se croisent en toile, en sergé, en natté ou en satin. Réglages : `rubans` 3-40, `largeur` 0.4-1, `armure` {toile|serge|natte|satin}, `rayures` 1-7, `ombre` 0-1, `rotation` 0-45, `unis` 0-1.
+
+### Volume
+
+- [14 Origami](https://peakaboooo.github.io/designlab/outils/origami.html) (`origami`) : Une feuille pliée en facettes, plis montagne et vallée, sous une lumière rasante. Réglages : `points` 40-3000, `regularite` 0-1, `plis` 0-1, `relief` 0-1, `lumiere` 0-360, `contraste` 0-1.5, `zones` 1-5, `aretes` 0|1.
+- [17 Relief](https://peakaboooo.github.io/designlab/outils/relief.html) (`relief`) : Des colonnes de cubes en paliers, avec leurs trous et leurs faces ombrées, vues en isométrie. Réglages : `grille` 3-40, `hauteur` 0-1, `paliers` 1-16, `echelle` 0.3-5, `vides` 0-0.6, `couleur` {hauteur|hasard|damier}, `contraste` 0-1, `contour` 0|1.
+- [42 Crowd](https://peakaboooo.github.io/designlab/outils/crowd.html) (`crowd`) : Une foule de passants en pose longue, vue du dessus, en plongée ou de face, floue en profondeur. Réglages : `vue` {dessus|plongee|face}, `densite` 0.05-1, `flux` {sens|croise|disperse|rassemblement}, `mouvement` 0-1, `profondeur` 0-1, `nette` 0-1, `sol` {uni|dalles|pieton}.
+
+## Optional
+
+- [Liste de tous les outils](https://peakaboooo.github.io/designlab/outils/)
+- [Lisez-moi du dépôt](https://github.com/peakaboooo/designlab#readme)

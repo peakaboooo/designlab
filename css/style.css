@@ -692,6 +692,9 @@ canvas { display: block; }
 .titre-section { font: 600 20px/1.2 var(--police-texte); letter-spacing: -0.015em; }
 .prochainement { margin-top: var(--e6); padding-top: var(--e5); border-top: 1px solid var(--ligne); }
 .prochainement-note { margin: var(--e1) 0 var(--e4); font-size: var(--t-sm); color: var(--attenue); }
+/* Lien vers les fiches statiques (outils/), sous « Prochainement ». */
+.catalogue-fiches { margin-top: var(--e6); padding-top: var(--e4); border-top: 1px solid var(--ligne); }
+.catalogue-fiches a { color: var(--accent-texte); }
 .liste-idees {
   list-style: none;
   margin: 0;

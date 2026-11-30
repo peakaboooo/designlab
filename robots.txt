@@ -1,3 +1,6 @@
+# DesignLab : tout est public, moteurs de recherche et agents IA compris.
+# Note : sur GitHub Pages, ce fichier est servi sous /designlab/ ; les robots lisent celui de la racine
+# du domaine. Le sitemap est donc aussi à déclarer dans Google Search Console et Bing Webmaster Tools.
 User-agent: *
 Allow: /
 
