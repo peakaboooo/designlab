@@ -154,7 +154,7 @@
 
     var cv = document.createElement('canvas');
     cv.width = gw; cv.height = gh;
-    var c2 = cv.getContext('2d');
+    var c2 = cv.getContext('2d', { willReadFrequently: true }); // relu en masque (getImageData)
     c2.setTransform(s / cs, 0, 0, s / cs, tx / cs, ty / cs);
     c2.beginPath();
     pr.polys.forEach(function (poly) {

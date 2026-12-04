@@ -52,7 +52,15 @@
   <link rel="icon" type="image/png" href="asset/favicon.png">
   <link rel="apple-touch-icon" href="asset/apple-touch-icon.png">
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Polices dessinées par les outils : chargées sans bloquer l'affichage (media print, puis all au chargement).
+       DL.chargerPolices (engines.js) attend cette feuille avant tout rendu de texte. -->
+  <link rel="stylesheet" id="polices-outils" href="vendor/fonts/fonts-outils.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Bibliothèques de dessin, chargées à la demande par engines.js : téléchargées en avance, en basse priorité. -->
+  <link rel="prefetch" href="vendor/p5.min.js" as="script">
+  <link rel="prefetch" href="vendor/paper-core.min.js" as="script">
+  <link rel="prefetch" href="vendor/d3-delaunay.min.js" as="script">
+  <link rel="prefetch" href="vendor/geo/terres.js" as="script">
 </head>
 <body>
   <a class="saut" href="#contenu">Aller au contenu</a>
@@ -357,10 +365,9 @@
   </dialog>
 
   <!-- Bibliothèques (versions figées, licences dans vendor/licences/) -->
+  <!-- p5.js, Paper.js, d3-delaunay et vendor/geo/terres.js (1,4 Mo) ne sont pas ici : l'accueil n'en a pas besoin.
+       engines.js les charge à la demande (DL.chargerBibliotheques), avant le premier rendu d'un outil. -->
   <script defer src="vendor/chroma.min.js"></script>
-  <script defer src="vendor/p5.min.js"></script>
-  <script defer src="vendor/paper-core.min.js"></script>
-  <script defer src="vendor/d3-delaunay.min.js"></script>
   <script defer src="vendor/icons/carbon-icons.js"></script>
   <script defer src="vendor/gsap/gsap.min.js"></script>
   <script defer src="vendor/gsap/Flip.min.js"></script>
@@ -402,7 +409,6 @@
   <script defer src="js/tools/optic.js"></script>
   <script defer src="js/tools/cipher.js"></script>
   <script defer src="js/tools/tokens.js"></script>
-  <script defer src="vendor/geo/terres.js"></script>
   <script defer src="js/tools/sonar.js"></script>
   <script defer src="js/tools/gloop.js"></script>
   <script defer src="js/tools/planche.js"></script>

@@ -69,7 +69,7 @@
   function empreinte(canvas) {
     var t = document.createElement('canvas');
     t.width = 16; t.height = 16;
-    var tc = t.getContext('2d');
+    var tc = t.getContext('2d', { willReadFrequently: true });
     tc.drawImage(canvas, 0, 0, 16, 16);
     var d = tc.getImageData(0, 0, 16, 16).data, s = canvas.width + 'x' + canvas.height + ':';
     for (var i = 0; i < d.length; i += 4) s += String.fromCharCode(d[i], d[i + 1], d[i + 2]);
@@ -105,7 +105,7 @@
     if (!src) return null;
     var c = document.createElement('canvas');
     c.width = gw; c.height = gh;
-    var ctx = c.getContext('2d');
+    var ctx = c.getContext('2d', { willReadFrequently: true });
     var k = Math.max(gw / src.w, gh / src.h);
     var dw = src.w * k, dh = src.h * k;
     ctx.imageSmoothingQuality = 'high';

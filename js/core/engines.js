@@ -20,6 +20,46 @@
     return hote;
   }
 
+  /* Bibliothèques lourdes (1,4 Mo) chargées à la demande : l'accueil s'affiche avec ses vignettes
+     précalculées sans les attendre, et un outil n'attend que les siennes (Aura, en WebGL, aucune).
+     Besoins d'un outil : son moteur (p5, paper), plus « d3-delaunay » ou « Natural Earth » dans
+     outil.libs. Balises <script> classiques (permises en file://, contrairement à fetch). Une
+     bibliothèque absente n'empêche pas les autres outils de marcher : l'erreur reste dans la console. */
+  var BIBLIOTHEQUES = {
+    p5: 'vendor/p5.min.js',
+    paper: 'vendor/paper-core.min.js',
+    d3: 'vendor/d3-delaunay.min.js',
+    terres: 'vendor/geo/terres.js'
+  };
+  var bibliothequesChargees = {};
+
+  function chargerScript(cle) {
+    if (!bibliothequesChargees[cle]) {
+      bibliothequesChargees[cle] = new Promise(function (ok) {
+        var s = document.createElement('script');
+        s.src = BIBLIOTHEQUES[cle];
+        s.onload = ok;
+        s.onerror = function () { console.error('Bibliothèque introuvable : ' + BIBLIOTHEQUES[cle]); ok(); };
+        document.head.appendChild(s);
+      });
+    }
+    return bibliothequesChargees[cle];
+  }
+
+  function besoins(outil) {
+    var b = [];
+    if (outil.moteur === 'p5') b.push('p5');
+    if (outil.moteur === 'paper') b.push('paper');
+    if (outil.libs.indexOf('d3-delaunay') >= 0) b.push('d3');
+    if (outil.libs.indexOf('Natural Earth') >= 0) b.push('terres');
+    return b;
+  }
+
+  // Sans outil : toutes (préchargement une fois l'accueil posé, l'atelier est alors prêt au clic).
+  DL.chargerBibliotheques = function (outil) {
+    return Promise.all((outil ? besoins(outil) : Object.keys(BIBLIOTHEQUES)).map(chargerScript));
+  };
+
   // Cède la main au navigateur (affichage de la progression) entre deux étapes lourdes.
   DL.ceder = function () {
     // Repli setTimeout : requestAnimationFrame est suspendu quand l'onglet est masqué.
@@ -60,10 +100,13 @@
     });
   }
 
-  /* ---------- Canvas 2D ---------- */
-  function surface2D() {
+  /* ---------- Canvas 2D ----------
+     lecture : l'outil relit ses pixels (getImageData, outil.lecturePixels). Le contexte est alors
+     gardé en mémoire vive (willReadFrequently) : sur un canvas accéléré, chaque lecture force une
+     recopie depuis la carte graphique, mesurée à 0,2 à 2 s pour une vignette de Static. */
+  function surface2D(lecture) {
     var canvas = document.createElement('canvas');
-    var ctx = canvas.getContext('2d');
+    var ctx = canvas.getContext('2d', lecture ? { willReadFrequently: true } : undefined);
     return Promise.resolve({
       canvas: canvas,
       dessiner: function (outil, w, h, params, seed, palette) {
@@ -254,12 +297,14 @@
 
   // Surfaces partagées : une par moteur, avec une file d'attente pour qu'un rendu ne
   // commence jamais au milieu d'un autre (le résultat est recopié avant de libérer la file).
+  // Les outils qui relisent leurs pixels ont leur propre surface (contexte willReadFrequently).
   var partagees = {};
-  function surfacePartagee(moteur) {
-    if (!partagees[moteur]) {
-      partagees[moteur] = FABRIQUES[moteur]().then(function (s) { s.file = Promise.resolve(); return s; });
+  function surfacePartagee(outil) {
+    var lecture = !!outil.lecturePixels, cle = outil.moteur + (lecture ? ':lecture' : '');
+    if (!partagees[cle]) {
+      partagees[cle] = FABRIQUES[outil.moteur](lecture).then(function (s) { s.file = Promise.resolve(); return s; });
     }
-    return partagees[moteur];
+    return partagees[cle];
   }
 
   DL.webglDisponible = function () {
@@ -273,9 +318,21 @@
     if (!policesPromesse) {
       var specs = ['400 40px "Space Grotesk"', '700 40px "Space Grotesk"', '400 40px "Space Mono"', '700 40px "Space Mono"',
         '400 40px "Archivo Black"', '400 40px "Instrument Serif"', 'italic 400 40px "Instrument Serif"', '400 40px "Dela Gothic One"'];
-      policesPromesse = document.fonts && document.fonts.load
-        ? Promise.all(specs.map(function (s) { return document.fonts.load(s); })).catch(function () {})
-        : Promise.resolve();
+      // Ces polices sont dans fonts-outils.css, chargée sans bloquer l'affichage (index.html) :
+      // attendre qu'elle s'applique, sinon fonts.load ne trouve aucune police et le canvas prend le repli.
+      var feuille = new Promise(function (ok) {
+        var lien = document.getElementById('polices-outils');
+        if (!lien || lien.media === 'all') { ok(); return; }
+        var fini = function () { if (lien.media !== 'all') lien.media = 'all'; ok(); };
+        lien.addEventListener('load', fini);
+        lien.addEventListener('error', ok);
+        setTimeout(fini, 8000);
+      });
+      policesPromesse = feuille.then(function () {
+        if (!document.fonts || !document.fonts.load) return;
+        void document.documentElement.offsetWidth; // prise en compte des @font-face de la feuille
+        return Promise.all(specs.map(function (s) { return document.fonts.load(s); }));
+      }).catch(function () {});
     }
     return policesPromesse;
   };
@@ -288,13 +345,14 @@
        la zone de la sortie qui vient d'être calculée */
   DL.rendre = async function (outil, etat, w, h, opts) {
     opts = opts || {};
+    await DL.chargerBibliotheques(outil);
     w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
     if (outil.polices) await DL.chargerPolices();
     var palette = DL.objetPalette(etat.couleurs, etat.transparent && outil.fondTransparent);
     var params = etat.params;
 
     if (opts.dediee) {
-      var s = await FABRIQUES[outil.moteur]();
+      var s = await FABRIQUES[outil.moteur](!!outil.lecturePixels);
       try {
         await s.dessiner(outil, w, h, params, etat.seed, palette, opts.progression);
         // vers() peut être asynchrone (encodage PNG) : on attend avant de détruire la surface.
@@ -304,7 +362,7 @@
       }
     }
 
-    var sp = await surfacePartagee(outil.moteur);
+    var sp = await surfacePartagee(outil);
     var tache = sp.file.then(async function () {
       await sp.dessiner(outil, w, h, params, etat.seed, palette, opts.progression);
       return opts.vers ? await opts.vers(sp.canvas) : sp.canvas;
@@ -315,6 +373,7 @@
 
   // SVG d'un outil vectoriel (moteur paper) : même rendu, exporté en texte.
   DL.rendreSVG = async function (outil, etat, w, h) {
+    await DL.chargerBibliotheques(outil);
     var s = await surfacePaper();
     try {
       var palette = DL.objetPalette(etat.couleurs, etat.transparent && outil.fondTransparent);

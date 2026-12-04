@@ -300,6 +300,22 @@ ${urls.map((u) => {
     })
   }));
 
+  /* Vignettes de l'accueil (outils/img/v/<empreinte>.webp) : exactement le rendu que app.js ferait
+     en direct (état par défaut, 360 × 360). Le nom vient de DL.empreinteVignette : une vignette
+     périmée n'est jamais affichée, l'accueil retombe sur le rendu en direct. */
+  await page.waitForFunction(() => typeof DL.empreinteVignette === 'function');
+  const dossierV = path.join(RACINE, 'outils', 'img', 'v');
+  fs.rmSync(dossierV, { recursive: true, force: true });
+  fs.mkdirSync(dossierV, { recursive: true });
+  for (const o of donnees.outils) {
+    const v = await page.evaluate(async ({ id, t }) => {
+      const outil = DL.parId[id];
+      const url = await DL.rendre(outil, DL.etatParDefaut(outil), t, t, { dediee: true, vers: (cv) => cv.toDataURL('image/webp', 0.86) });
+      return { url, nom: DL.empreinteVignette(outil) };
+    }, { id: o.id, t: 360 });
+    fs.writeFileSync(path.join(dossierV, v.nom + '.webp'), Buffer.from(v.url.split(',')[1], 'base64'));
+  }
+
   fs.mkdirSync(path.join(RACINE, 'outils', 'img'), { recursive: true });
   for (const o of donnees.outils) {
     const res = await page.evaluate(async ({ id, w, h }) => {

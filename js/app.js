@@ -112,7 +112,12 @@
   function construireAccueil() {
     if (accueilConstruit) return;
     accueilConstruit = true;
+    // Le titre tombe sur le compositeur (mouvements.js) : les rendus peuvent commencer tout de suite
+    // sans figer ses lettres. Le fond du jour passe en premier (il est en tête de file), puis les
+    // bibliothèques de dessin (p5, Paper…), pour que l'atelier soit prêt au premier clic.
     if (DL.mouvements.titre) DL.mouvements.titre($('titre-accueil'));
+    ouvrirFile();
+    enFile(function () { return DL.chargerBibliotheques(); });
 
     // Boutons de famille (seulement celles qui ont au moins un outil).
     var zone = $('filtre-familles');
@@ -205,9 +210,21 @@
   }
   $('barre-info').textContent = DL.outils.length + ' générateurs · hors ligne · ' + DL.prochainement.length + ' idées en attente';
 
-  // Vignettes rendues seulement quand elles approchent de l'écran, une à la fois :
-  // l'accueil reste réactif même avec beaucoup d'outils.
-  var fileVignettes = Promise.resolve();
+  /* File des rendus de l'accueil (fond du jour, vignettes) : un à la fois, seulement quand ils
+     approchent de l'écran. Contre le gel du chargement (mesuré : 0,7 à 3,9 s d'un bloc) :
+     - la file ne s'ouvre qu'une fois l'accueil construit (ouvrirFile, appelée par construireAccueil) ;
+     - on cède la main au navigateur avant chaque rendu (DL.ceder) : sans ça, les promesses
+       s'enchaînent dans une seule tâche et rien ne s'affiche ni ne bouge jusqu'à la fin.
+     Les vignettes passent d'abord par leur image précalculée (observerVignette) : la file ne sert
+     qu'au fond du jour et aux vignettes périmées. */
+  var ouvrirFile;
+  var fileVignettes = new Promise(function (ok) { ouvrirFile = ok; });
+  function enFile(rendu) {
+    var tache = fileVignettes.then(DL.ceder).then(rendu);
+    // Un rendu en échec ne bloque pas la file : l'appelant traite l'erreur sur la tâche rendue.
+    fileVignettes = tache.catch(function () {});
+    return tache;
+  }
   var observateur = 'IntersectionObserver' in window ? new IntersectionObserver(function (entrees) {
     entrees.forEach(function (en) {
       if (!en.isIntersecting) return;
@@ -216,9 +233,30 @@
     });
   }, { rootMargin: '300px' }) : null;
 
+  /* Vignettes précalculées (scripts/generer-pages.js) : outils/img/v/<id>-<empreinte>.webp.
+     L'empreinte résume ce qui fait l'image (réglages et palette par défaut, seed, code du render) :
+     si l'outil a changé sans que le script soit relancé, le fichier n'existe pas et la vignette
+     est calculée en direct, comme avant. Une image se décode hors du fil principal : l'accueil est
+     complet dès son affichage, sans attendre la fin du titre ni les bibliothèques de dessin. */
+  DL.empreinteVignette = function (outil) {
+    var src = DL.etatVersQuery(DL.etatParDefaut(outil), outil) + '|' + TAILLE_VIGNETTE + '|' +
+      outil.render.toString() + '|' + (outil.renduRepli ? outil.renduRepli.toString() : '');
+    return outil.id + '-' + DL.hacher(src).toString(36) + DL.hacher(src + outil.id).toString(36);
+  };
+
   function observerVignette(canvas, outil) {
     canvas._rendre = function () {
-      fileVignettes = fileVignettes.then(function () {
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () {
+        canvas.getContext('2d').drawImage(img, 0, 0, TAILLE_VIGNETTE, TAILLE_VIGNETTE);
+        canvas._pret = true;
+      };
+      img.onerror = rendreEnDirect;
+      img.src = 'outils/img/v/' + DL.empreinteVignette(outil) + '.webp';
+    };
+    function rendreEnDirect() {
+      enFile(function () {
         var e = DL.etatParDefaut(outil);
         return DL.rendre(outil, e, TAILLE_VIGNETTE, TAILLE_VIGNETTE, {
           vers: function (c) { canvas.getContext('2d').drawImage(c, 0, 0, TAILLE_VIGNETTE, TAILLE_VIGNETTE); canvas._pret = true; }
@@ -227,7 +265,7 @@
         console.error('Vignette ' + outil.id, err);
         canvas.setAttribute('aria-label', 'Vignette indisponible');
       });
-    };
+    }
     if (observateur) observateur.observe(canvas); else canvas._rendre();
   }
 
@@ -247,7 +285,7 @@
     var e = DL.etatParDefaut(outil);
     e.seed = 'jour' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
     e.format = { w: canvas.width, h: canvas.height };
-    fileVignettes = fileVignettes.then(function () {
+    enFile(function () {
       return DL.rendre(outil, e, canvas.width, canvas.height, {
         vers: function (c) { canvas.getContext('2d').drawImage(c, 0, 0, canvas.width, canvas.height); }
       });
@@ -397,6 +435,7 @@
     if (memeOutil && V.etat && DL.memeEtat(etat, V.etat)) return;
 
     V.jeton++;
+    retirerCalqueVol(); // vignette d'un vol précédent restée sur l'aperçu
     if (!memeOutil) {
       V.outil = outil;
       V.hist = historiques[outil.id] || (historiques[outil.id] = DL.creerHistorique(outil.id));
@@ -1018,29 +1057,48 @@
     return typeof document.startViewTransition === 'function';
   }
 
-  // Pose la vignette dans l'aperçu, recadrée comme le format (« cover »), à la taille de rendu.
+  // Calque posé sur l'aperçu, à sa taille, avec une image recadrée comme le format (« cover »).
+  function calqueSur(cv, src) {
+    var calque = document.createElement('canvas');
+    calque.width = cv.width; calque.height = cv.height;
+    var k = Math.max(cv.width / src.width, cv.height / src.height);
+    var w = src.width * k, h = src.height * k;
+    calque.getContext('2d').drawImage(src, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+    calque.className = 'apercu-fondu';
+    calque.setAttribute('aria-hidden', 'true');
+    calque.style.width = cv.style.width; calque.style.height = cv.style.height;
+    cv.parentNode.appendChild(calque);
+    return calque;
+  }
+
+  function effacerCalque(calque) {
+    if (!calque.animate) { calque.remove(); return; }
+    calque.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' })
+      .finished.then(function () { calque.remove(); }, function () { calque.remove(); });
+  }
+
+  function retirerCalqueVol() {
+    if (V.calqueVol) { V.calqueVol.remove(); V.calqueVol = null; }
+  }
+
+  /* Pose la vignette sur l'aperçu pour le vol. Elle va dans un calque, jamais dans l'aperçu : une
+     vignette lue depuis un fichier « salit » le canvas en file:// (origine opaque), et un aperçu sali
+     ne pourrait plus fournir les miniatures de l'historique (toDataURL refusé). Le calque, jamais relu,
+     s'efface ensuite au-dessus du vrai rendu (V.fondu). */
   function poserVignette(src) {
     var cv = $('apercu'), pw = V.taille.pw, ph = V.taille.ph;
     if (!pw || !ph) return;
+    retirerCalqueVol();
     cv.width = pw; cv.height = ph;
-    var k = Math.max(pw / src.width, ph / src.height);
-    var w = src.width * k, h = src.height * k;
-    cv.getContext('2d').drawImage(src, (pw - w) / 2, (ph - h) / 2, w, h);
+    V.calqueVol = calqueSur(cv, src);
   }
 
   // Copie l'image affichée dans un calque posé dessus, qui s'efface pendant que le vrai rendu
   // se dessine dessous : un fondu enchaîné, jamais un instant de vide.
   function fonduDepuis(cv) {
-    if (!cv.width || !cv.height || !cv.animate) return;
-    var calque = document.createElement('canvas');
-    calque.width = cv.width; calque.height = cv.height;
-    calque.getContext('2d').drawImage(cv, 0, 0);
-    calque.className = 'apercu-fondu';
-    calque.setAttribute('aria-hidden', 'true');
-    calque.style.width = cv.style.width; calque.style.height = cv.style.height;
-    cv.parentNode.appendChild(calque);
-    calque.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' })
-      .finished.then(function () { calque.remove(); }, function () { calque.remove(); });
+    if (V.calqueVol) { effacerCalque(V.calqueVol); V.calqueVol = null; return; }
+    if (!cv.width || !cv.height) return;
+    effacerCalque(calqueSur(cv, cv));
   }
 
   function nommer(el, nom) { if (el) el.style.viewTransitionName = nom || ''; }
@@ -1118,6 +1176,7 @@
       if (id) history.replaceState(null, '', '#/');
       V.jeton++;
       V.outil = null;
+      retirerCalqueVol();
       document.title = 'DesignLab · ' + DL.outils.length + ' générateurs visuels, par gappy';
       $('vue-outil').hidden = true;
       $('vue-accueil').hidden = false;

@@ -97,23 +97,43 @@
   /* ---------- Titre composé à la casse ----------
      Les lettres tombent une à une et se redressent en se posant, comme des caractères en
      plomb rangés dans un composteur. Une fois posées, le titre redevient du texte simple. */
+  // Rend une promesse tenue quand les lettres sont posées (app.js attend ce moment pour rendre).
   M.titre = function (h1) {
-    if (!h1 || !window.SplitText) return;
+    if (!h1 || !window.SplitText) return Promise.resolve();
+    var fini, promesse = new Promise(function (ok) { fini = ok; });
+    // Masqué jusqu'au découpage : sinon le titre s'affiche posé, disparaît, puis tombe (clignotement
+    // visible depuis que l'accueil apparaît avant la police). Rendu visible quoi qu'il arrive à 3 s.
+    h1.style.visibility = 'hidden';
+    var montrer = function () { h1.style.visibility = ''; };
+    setTimeout(montrer, 3000);
     var lancer = function () {
-      var decoupe = window.SplitText.create(h1, { type: 'chars', aria: 'auto' });
-      gsap.from(decoupe.chars, {
-        yPercent: -95,
-        opacity: 0,
-        rotation: function () { return gsap.utils.random(-16, 16); },
-        duration: 0.95,
-        ease: 'back.out(1.5)',
-        stagger: 0.055,
-        delay: 0.1,
-        onComplete: function () { decoupe.revert(); }
-      });
+      /* La chute est confiée au navigateur (Element.animate sur transform et opacity), pas au
+         tic de GSAP : ces animations tournent sur le compositeur et continuent pendant qu'un
+         rendu occupe le fil principal. Le fond du jour et les bibliothèques se préparent donc
+         pendant que les lettres tombent, au lieu d'attendre 1,5 s. Mêmes valeurs qu'avant :
+         yPercent -95, rotation ±16°, 950 ms, 55 ms d'écart, back.out(1.5) ≈ courbe ci-dessous. */
+      try {
+        var decoupe = window.SplitText.create(h1, { type: 'chars', aria: 'auto' });
+        var chars = decoupe.chars;
+        if (!chars.length || !chars[0].animate) { decoupe.revert(); fini(); montrer(); return; }
+        var animations = chars.map(function (c, i) {
+          var r = gsap.utils.random(-16, 16);
+          return c.animate([
+            { transform: 'translateY(-95%) rotate(' + r + 'deg)', opacity: 0 },
+            { transform: 'translateY(0) rotate(0deg)', opacity: 1 }
+          ], { duration: 950, delay: 100 + i * 55, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' });
+        });
+        animations[animations.length - 1].finished.then(function () { decoupe.revert(); fini(); }, function () { decoupe.revert(); fini(); });
+      } catch (e) {
+        console.error('Animation du titre', e);
+        fini();
+      }
+      // Les lettres sont à leur point de départ (fill: backwards) : on peut montrer le titre.
+      montrer();
     };
     // Les lettres se mesurent avec la vraie police (Annotation Mono), pas avec la police de repli.
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lancer); else lancer();
+    return promesse;
   };
 
   /* ---------- Filtre qui réarrange (Flip) ----------

@@ -68,7 +68,8 @@
       var pw = Math.max(1, Math.ceil(w / f)), ph = Math.max(1, Math.ceil((ey - sy) / f));
       var petit = document.createElement('canvas');
       petit.width = pw; petit.height = ph;
-      var pc = petit.getContext('2d');
+      // Relu aussitôt (getImageData) : contexte en mémoire vive, sans recopie depuis la carte graphique.
+      var pc = petit.getContext('2d', { willReadFrequently: true });
       pc.imageSmoothingQuality = 'high';
       pc.drawImage(src, 0, sy, w, ey - sy, 0, 0, pw, ph);
       var img = pc.getImageData(0, 0, pw, ph);

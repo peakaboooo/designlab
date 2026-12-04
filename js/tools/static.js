@@ -56,6 +56,7 @@
     description: "Une image qui bugue pour de bon : tranches qui glissent, blocs corrompus, couleurs qui se séparent.",
     libs: ['Canvas 2D'],
     moteur: 'canvas2d',
+    lecturePixels: true,          // relit l'image entière (getImageData) : surface en mémoire vive
     fondTransparent: false,
     nbCouleurs: 5,
     palette: ['#0D0D0D', '#FF2E88', '#00E5FF', '#C6FF00', '#F2F2F2'],
@@ -76,7 +77,9 @@
       base(ctx, w, h, P, rng.fork('base'), pal);
       var copie = document.createElement('canvas');
       copie.width = w; copie.height = h;
-      var cc = copie.getContext('2d');
+      // En mémoire vive comme la surface (lecturePixels) : des allers-retours entre un canvas
+      // accéléré et un canvas en mémoire vive ne donnaient pas deux fois la même image.
+      var cc = copie.getContext('2d', { willReadFrequently: true });
       function photographier() { cc.clearRect(0, 0, w, h); cc.drawImage(ctx.canvas, 0, 0); }
 
       // 1. Pixelisation : réduction puis agrandissement sans lissage (taille relative).
